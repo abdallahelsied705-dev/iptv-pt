@@ -26,13 +26,13 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <HeroSection />
+        <PricingSection showDetailsLink />
         <DeviceMarquee />
         <DevicesSection />
         <AppsPreviewSection />
         <FeaturesSection />
         <ChannelsSection />
         <HowItWorksSection />
-        <PricingSection showDetailsLink />
         <ComparisonSection />
         <TestimonialsSection />
         <FaqSection />

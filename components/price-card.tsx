@@ -10,7 +10,7 @@ type Plan = {
   id: string;
   name: string;
   price: string;
-  devicePrices: Record<1 | 2 | 3 | 4, string>;
+  devicePrices: Record<1 | 2 | 3, string>;
   period: string;
   billedNote: string;
   highlight: boolean;
@@ -29,7 +29,7 @@ function toPt(value: number) {
 }
 
 export function PriceCard({ plan }: { plan: Plan }) {
-  const [devices, setDevices] = useState<1 | 2 | 3 | 4>(1);
+  const [devices, setDevices] = useState<1 | 2 | 3>(1);
   const total = toNumber(plan.devicePrices[devices]);
   const months = Number.parseInt(plan.durationLabel, 10);
 
@@ -55,7 +55,7 @@ export function PriceCard({ plan }: { plan: Plan }) {
           <button
             type="button"
             className="device-stepper-btn"
-            onClick={() => setDevices((d) => Math.max(1, d - 1) as 1 | 2 | 3 | 4)}
+            onClick={() => setDevices((d) => Math.max(1, d - 1) as 1 | 2 | 3)}
             disabled={devices <= 1}
             aria-label="Menos um dispositivo"
           >
@@ -65,8 +65,8 @@ export function PriceCard({ plan }: { plan: Plan }) {
           <button
             type="button"
             className="device-stepper-btn"
-            onClick={() => setDevices((d) => Math.min(4, d + 1) as 1 | 2 | 3 | 4)}
-            disabled={devices >= 4}
+            onClick={() => setDevices((d) => Math.min(3, d + 1) as 1 | 2 | 3)}
+            disabled={devices >= 3}
             aria-label="Mais um dispositivo"
           >
             +

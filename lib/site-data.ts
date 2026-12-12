@@ -221,13 +221,13 @@ export const devicesList: DeviceEntry[] = [
 ];
 
 /**
- * Tabela de preços do iptvbr.pt (setembro 2026): duração × 1 a 4 dispositivos.
+ * Tabela de preços igual a goldengateiptv.pt (dezembro 2026): duração × 1 a 3 dispositivos.
  */
 type PricingPlan = {
   id: string;
   name: string;
   price: string;
-  devicePrices: Record<1 | 2 | 3 | 4, string>;
+  devicePrices: Record<1 | 2 | 3, string>;
   period: string;
   billedNote: string;
   highlight: boolean;
@@ -241,8 +241,8 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "mensal",
     name: "Mensal",
-    price: "12,99",
-    devicePrices: { 1: "12,99", 2: "19,99", 3: "26,99", 4: "32,99" },
+    price: "15,00",
+    devicePrices: { 1: "15,00", 2: "25,00", 3: "35,00" },
     period: "/mês",
     billedNote: "Faturado mensalmente",
     highlight: false,
@@ -262,10 +262,10 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "trimestral",
     name: "Trimestral",
-    price: "22,99",
-    devicePrices: { 1: "22,99", 2: "36,99", 3: "47,99", 4: "57,99" },
+    price: "32,00",
+    devicePrices: { 1: "32,00", 2: "47,00", 3: "80,00" },
     period: "/3 meses",
-    billedNote: "≈ €7,66/mês para 1 dispositivo",
+    billedNote: "≈ €10,67/mês para 1 dispositivo",
     highlight: true,
     badge: "Mais escolhido",
     cta: "Escolher Trimestral",
@@ -284,10 +284,10 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "semestral",
     name: "Semestral",
-    price: "34,99",
-    devicePrices: { 1: "34,99", 2: "54,99", 3: "69,99", 4: "84,99" },
+    price: "42,00",
+    devicePrices: { 1: "42,00", 2: "67,00", 3: "90,00" },
     period: "/6 meses",
-    billedNote: "≈ €5,83/mês para 1 dispositivo",
+    billedNote: "≈ €7,00/mês para 1 dispositivo",
     highlight: false,
     cta: "Escolher Semestral",
     durationLabel: "6 meses",
@@ -305,10 +305,10 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "anual",
     name: "Anual",
-    price: "49,99",
-    devicePrices: { 1: "49,99", 2: "74,99", 3: "94,99", 4: "114,99" },
+    price: "62,00",
+    devicePrices: { 1: "62,00", 2: "94,00", 3: "150,00" },
     period: "/ano",
-    billedNote: "≈ €4,17/mês para 1 dispositivo",
+    billedNote: "≈ €5,17/mês para 1 dispositivo",
     highlight: false,
     badge: "Melhor valor",
     cta: "Escolher Anual",
@@ -386,7 +386,7 @@ export const howItWorks = [
 ] as const;
 
 export const comparisonRows = [
-  { label: "Preço médio mensal", iptv: "Desde €4,17", cable: "€35–90" },
+  { label: "Preço médio mensal", iptv: "Desde €5,17", cable: "€35–90" },
   { label: "Fidelização", iptv: "Sem contrato", cable: "12–24 meses" },
   { label: "Canais desportivos extra", iptv: "Incluídos", cable: "Pacote adicional pago" },
   { label: "Dispositivos suportados", iptv: "Smart TV, box, telemóvel, PC", cable: "Apenas com equipamento da operadora" },
@@ -705,7 +705,7 @@ export const blogPosts: BlogPost[] = [
       ] },
       { type: "p", text: "Se depois desta verificação o problema persistir, o nosso [guia detalhado sobre buffering e cortes no IPTV](/blog/resolver-buffering-cortes-iptv) explica passo a passo como diagnosticar a causa exata e o que pedir ao suporte técnico do teu fornecedor." },
       { type: "h2", text: "Vale a pena um plano com mais dispositivos para ver desporto em grupo?" },
-      { type: "p", text: "Se costumas juntar família ou amigos para ver jogos em mais do que uma divisão da casa, escolhe uma opção com o número de dispositivos simultâneos de que precisas, em vez de partilhar um único acesso. Em cada duração podes escolher de 1 a 4 dispositivos e ver o preço antes de encomendar." },
+      { type: "p", text: "Se costumas juntar família ou amigos para ver jogos em mais do que uma divisão da casa, escolhe uma opção com o número de dispositivos simultâneos de que precisas, em vez de partilhar um único acesso. Em cada duração podes escolher de 1 a 3 dispositivos e ver o preço antes de encomendar." },
       { type: "h2", text: "Canais lineares vs. catch-up: o que muda para desporto" },
       { type: "p", text: "Nem todos os planos IPTV incluem catch-up TV (a possibilidade de veres um jogo que já passou, dentro de uma janela de alguns dias), e vale a pena perceber a diferença antes de assumires que está incluído. Os canais desportivos lineares transmitem o jogo apenas no momento em que decorre, exatamente como uma televisão tradicional — se perderes o início, perdes essa parte, a menos que o teu plano inclua especificamente a funcionalidade de catch-up ou gravação. Os nossos planos semestral e anual incluem catch-up TV até sete dias, útil para quem não consegue ver sempre em direto mas quer rever jogos mais tarde." },
       { type: "h2", text: "Como preparar a casa para ver jogos em grupo sem cortes" },
@@ -1710,7 +1710,7 @@ export const blogPosts: BlogPost[] = [
       { type: "ul", items: [
         "1 dispositivo simultâneo: adequado para uma pessoa a viver sozinha ou um casal que vê sempre o mesmo ecrã.",
         "2 dispositivos simultâneos: cobre a maioria dos casais ou pequenas famílias com dois ecrãs em uso ocasional ao mesmo tempo.",
-        "3 a 4 dispositivos simultâneos: recomendado para famílias maiores, com salas e quartos a usar o IPTV em paralelo com frequência.",
+        "3 dispositivos simultâneos: recomendado para famílias maiores, com salas e quartos a usar o IPTV em paralelo com frequência.",
       ] },
       { type: "h2", text: "Como a nossa estrutura de planos trata este ponto" },
       { type: "p", text: "Os nossos planos já incluem um número base de dispositivos simultâneos consoante a duração escolhida: o plano mensal inclui 1 dispositivo, o trimestral inclui 2, o semestral inclui 3 e o anual inclui 4. Se precisares de mais do que o incluído no teu plano, é possível adicionar dispositivos extra por um custo adicional por dispositivo, que varia consoante o plano. Consulta a [página de planos e preços](/planos) para veres os valores exatos de cada opção e simulares o custo total para o número de ecrãs que tens em casa." },
@@ -2687,7 +2687,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h3", text: "Vale a pena ter IPTV e Netflix/Disney+ ao mesmo tempo?" },
       { type: "p", text: "Para muitas pessoas sim, já que resolvem necessidades diferentes — IPTV cobre canais em direto e desporto, enquanto as plataformas de streaming cobrem bibliotecas fechadas de filmes e séries a pedido, como detalhamos no [guia de comparação dedicado](/blog/iptv-vs-streaming-netflix-disney)." },
       { type: "h3", text: "Onde posso ver os preços e planos disponíveis?" },
-      { type: "p", text: "Consulta a nossa [página de planos e preços](/planos) para veres todas as opções lado a lado, incluindo os preços para 1 a 4 dispositivos, ou [fala diretamente connosco](/contacto) e conhece [mais sobre nós](/sobre-nos) se tiveres qualquer dúvida antes de decidires." },
+      { type: "p", text: "Consulta a nossa [página de planos e preços](/planos) para veres todas as opções lado a lado, incluindo os preços para 1 a 3 dispositivos, ou [fala diretamente connosco](/contacto) e conhece [mais sobre nós](/sobre-nos) se tiveres qualquer dúvida antes de decidires." },
     ],
   },
 ];
