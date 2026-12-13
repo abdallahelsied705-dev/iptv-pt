@@ -7,9 +7,9 @@ export function HeroSection() {
       <div className="shell hero-grid">
         <div className="reveal is-visible">
           <p className="eyebrow">IPTV PORTUGAL · ESTÁVEL E TRANSPARENTE</p>
-          <h1>Todos os canais de Portugal, sem cortes e sem fidelização.</h1>
+          <h1>IPTV Portugal: todos os canais, sem cortes e sem fidelização.</h1>
           <p className="lead">
-            Mais de 20.000 canais ao vivo, filmes e séries em Full HD/4K, com suporte
+            Mais de 25.000 canais ao vivo, filmes e séries em Full HD/4K, com suporte
             real em português e preços claros — sem contratos de 24 meses.
           </p>
           <div className="actions">
@@ -17,7 +17,7 @@ export function HeroSection() {
             <Link className="button secondary" href="#canais">Ver canais incluídos</Link>
           </div>
           <ul className="trust-list" aria-label="Vantagens principais">
-            <li>Sem fidelização</li><li>+20.000 canais</li><li>Suporte em português</li>
+            <li>Sem fidelização</li><li>+25.000 canais</li><li>Suporte em português</li>
           </ul>
         </div>
 

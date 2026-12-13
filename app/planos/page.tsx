@@ -8,7 +8,7 @@ import { FaqSection } from "@/components/faq-section";
 import { PricingStructuredData } from "@/components/pricing-structured-data";
 
 export const metadata: Metadata = {
-  title: "Planos e Preços IPTV Portugal",
+  title: "IPTV Portugal Preços: Planos desde €15/mês",
   description:
     "Consulta os planos IPTV PT: mensal, trimestral, semestral e anual. Preços claros, sem fidelização, com canais portugueses, desporto e VOD incluídos.",
   alternates: { canonical: "/planos" },
@@ -25,7 +25,7 @@ export default function PlanosPage() {
             <Link href="/">Início</Link> / <span>Planos</span>
           </nav>
           <p className="eyebrow">PLANOS IPTV PORTUGAL</p>
-          <h1 className="page-title">Um preço claro para cada forma de ver televisão.</h1>
+          <h1 className="page-title">Preços IPTV Portugal: um preço claro para cada forma de ver televisão.</h1>
           <p className="lead" style={{ marginTop: 12, maxWidth: 640 }}>
             Sem fidelização, sem letras pequenas. Escolhe a duração que faz sentido para ti e
             muda de plano sempre que quiseres.
