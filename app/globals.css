@@ -380,3 +380,17 @@ footer { color:#a8b4c8; background:#050d19; }
 /* ===== In-article links ===== */
 .article-body a { color:var(--blue); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
 .article-body a:hover { color:#16a34a; }
+
+/* ===== Resposta rápida (answer-first, AI Overviews) ===== */
+.article-answer { max-width:720px; margin:4px 0 28px; padding:18px 22px; border-left:4px solid var(--blue); border-radius:0 14px 14px 0; background:#f2fbf6; }
+.article-answer strong { display:block; margin-bottom:6px; color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.article-answer p { margin:0; color:var(--ink); font-size:16.5px; line-height:1.75; }
+
+/* ===== Tabelas no artigo ===== */
+.article-table-wrap { margin:4px 0 26px; overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+.article-table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; }
+.article-table caption { padding:12px 16px 4px; color:var(--muted); font-size:13.5px; text-align:left; }
+.article-table th, .article-table td { padding:12px 16px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.article-table thead th { color:var(--ink); background:#f7fdf9; font-weight:800; }
+.article-table tbody th { font-weight:700; }
+.article-table tbody tr:last-child th, .article-table tbody tr:last-child td { border-bottom:0; }

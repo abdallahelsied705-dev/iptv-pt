@@ -51,6 +51,34 @@ export function ArticleBlock({ block }: { block: ContentBlock }) {
           ))}
         </ul>
       );
+    case "table":
+      return (
+        <div className="article-table-wrap">
+          <table className="article-table">
+            {block.caption && <caption>{block.caption}</caption>}
+            <thead>
+              <tr>
+                {block.head.map((cell, i) => (
+                  <th key={i} scope="col">{renderWithLinks(cell)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, r) => (
+                <tr key={r}>
+                  {row.map((cell, c) =>
+                    c === 0 ? (
+                      <th key={c} scope="row">{renderWithLinks(cell)}</th>
+                    ) : (
+                      <td key={c}>{renderWithLinks(cell)}</td>
+                    )
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "p":
     default:
       return <p>{renderWithLinks(block.text)}</p>;

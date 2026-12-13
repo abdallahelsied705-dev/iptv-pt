@@ -27,6 +27,7 @@ export async function generateMetadata(
       title: post.title,
       description: post.excerpt,
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       images: post.cover ? [{ url: post.cover }] : undefined,
     },
   };
@@ -48,8 +49,11 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    author: { "@type": "Organization", name: siteConfig.name },
-    publisher: { "@type": "Organization", name: siteConfig.name },
+    dateModified: post.updated ?? post.date,
+    ...(post.cover ? { image: `${siteConfig.url}${post.cover}` } : {}),
+    inLanguage: "pt-PT",
+    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
     mainEntityOfPage: `${siteConfig.url}/blog/${post.slug}`,
   };
 
@@ -104,7 +108,21 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
           <p className="blog-meta">
             {new Date(post.date).toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" })}
             {" · "}{post.readingTime} de leitura
+            {post.updated && post.updated !== post.date && (
+              <>
+                {" · "}Atualizado a{" "}
+                <time dateTime={post.updated}>
+                  {new Date(post.updated).toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" })}
+                </time>
+              </>
+            )}
           </p>
+          {post.answer && (
+            <aside className="article-answer" aria-label="Resposta rápida">
+              <strong>Resposta rápida</strong>
+              <p>{post.answer}</p>
+            </aside>
+          )}
           <BlogCover post={post} variant="article" priority />
 
           <div className="article-body">
