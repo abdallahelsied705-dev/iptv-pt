@@ -1,5 +1,5 @@
 import { productSchema } from "@/components/pricing-structured-data";
-import { faqs } from "@/lib/site-data";
+import { contactInfo, faqs } from "@/lib/site-data";
 import { siteConfig } from "@/config/site";
 
 export function StructuredData() {
@@ -17,6 +17,8 @@ export function StructuredData() {
     url: siteConfig.url,
     alternateName: "IPTV PT",
     logo: `${siteConfig.url}/images/logo-icon.png`,
+    email: contactInfo.email,
+    address: { "@type": "PostalAddress", addressLocality: contactInfo.city, addressCountry: contactInfo.country },
   };
 
   const product = productSchema(`${siteConfig.url}/planos`);

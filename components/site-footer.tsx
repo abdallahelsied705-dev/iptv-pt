@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { contactInfo } from "@/lib/site-data";
 
 export function SiteFooter() {
   return (
@@ -44,7 +45,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-inner">
         <p>© 2026 IPTV PT. Informação para Portugal.</p>
-        <p>iptv-pt.pt</p>
+        <p>IPTV Portugal · {contactInfo.address}</p>
       </div>
     </footer>
   );

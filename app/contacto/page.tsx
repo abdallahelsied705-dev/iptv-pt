@@ -62,7 +62,7 @@ export default function ContactoPage() {
           <p className="eyebrow">ESTAMOS AQUI PARA AJUDAR</p>
           <h1 className="page-title">Fala com uma pessoa real, não com um robô.</h1>
           <p className="lead" style={{ marginTop: 12, maxWidth: 640 }}>
-            Escolhe o canal que preferires. Respondemos em português, 24 horas por dia, todos os dias.
+            Escolhe o canal que preferires. Respondemos em português, 24 horas por dia, todos os dias. Estamos em {contactInfo.address}.
           </p>
         </section>
 

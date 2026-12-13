@@ -6,6 +6,9 @@ export const contactInfo = {
   whatsappLink: "https://wa.me/212710141872",
   telegram: "https://t.me/iptvpt",
   email: "suporte@iptv-pt.pt",
+  city: "Lisboa",
+  country: "PT",
+  address: "Lisboa, Portugal",
 } as const;
 
 /** Link do WhatsApp com o nome do site no início, para saber de que site vem cada pedido. */
