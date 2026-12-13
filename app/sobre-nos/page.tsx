@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -6,12 +7,12 @@ import { Reveal } from "@/components/reveal";
 import { Icon } from "@/components/icon";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "Sobre Nós — Quem Somos | IPTV PT",
+export const metadata: Metadata = pageMetadata({
+  title: "Sobre Nós: Quem Somos",
   description:
-    "Conhece o IPTV PT: uma equipa focada em oferecer informação transparente e suporte real sobre IPTV para Portugal, sem letras pequenas.",
-  alternates: { canonical: "/sobre-nos" },
-};
+    "Conhece o IPTV PT, fornecedor de IPTV para Portugal: quem somos, como trabalhamos, como escrevemos os guias e o suporte 24/7 que damos em português.",
+  path: "/sobre-nos",
+});
 
 const values = [
   {

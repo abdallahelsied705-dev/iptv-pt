@@ -3,7 +3,7 @@ export const siteConfig = {
   domain: "iptv-pt.pt",
   url: "https://iptv-pt.pt",
   locale: "pt_PT",
-  title: "IPTV Portugal 2026: +25.000 Canais desde €15/mês",
+  title: "IPTV Portugal 2026: Preços desde €15/mês e +25.000 Canais",
   description:
-    "Mais de 25.000 canais ao vivo e filmes/séries em 4K, desde €15/mês. Instalação em minutos, sem fidelização, suporte real por WhatsApp em português.",
+    "IPTV Portugal com mais de 25.000 canais, futebol em direto e filmes em 4K desde €15/mês. Sem fidelização e com suporte 24/7 em português. Vê planos.",
 };

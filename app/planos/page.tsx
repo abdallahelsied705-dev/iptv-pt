@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pricingPlans } from "@/lib/site-data";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -7,12 +9,12 @@ import { ComparisonSection } from "@/components/comparison-section";
 import { FaqSection } from "@/components/faq-section";
 import { PricingStructuredData } from "@/components/pricing-structured-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "IPTV Portugal Preços: Planos desde €15/mês",
   description:
-    "Consulta os planos IPTV PT: mensal, trimestral, semestral e anual. Preços claros, sem fidelização, com canais portugueses, desporto e VOD incluídos.",
-  alternates: { canonical: "/planos" },
-};
+    "Preços IPTV Portugal para 1, 2 ou 3 ecrãs: mensal desde 15€, trimestral, semestral e anual a 62€. Sem fidelização, com desporto e VOD. Escolhe já.",
+  path: "/planos",
+});
 
 export default function PlanosPage() {
   return (
@@ -33,6 +35,34 @@ export default function PlanosPage() {
         </section>
 
         <PricingSection />
+
+        <section className="section shell" style={{ paddingTop: 0 }}>
+          <h2>Quanto custa o IPTV em Portugal?</h2>
+          <p className="section-sub" style={{ maxWidth: 760 }}>
+            Para 1 dispositivo, o plano mensal custa 15€, o trimestral 32€, o semestral 42€ e o anual 62€
+            (cerca de 5,17€ por mês). Para 2 dispositivos em simultâneo: 25€, 47€, 67€ e 94€. Para 3
+            dispositivos: 35€, 80€, 90€ e 150€. Nenhum plano tem fidelização.
+          </p>
+          <div className="article-table-wrap" style={{ marginTop: 20 }}>
+            <table className="article-table">
+              <caption>Preços IPTV Portugal por duração e número de dispositivos em simultâneo</caption>
+              <thead>
+                <tr><th scope="col">Plano</th><th scope="col">1 dispositivo</th><th scope="col">2 dispositivos</th><th scope="col">3 dispositivos</th></tr>
+              </thead>
+              <tbody>
+                {pricingPlans.map((plan) => (
+                  <tr key={plan.id}>
+                    <th scope="row">{plan.name} ({plan.durationLabel})</th>
+                    <td>{plan.devicePrices[1]}€</td>
+                    <td>{plan.devicePrices[2]}€</td>
+                    <td>{plan.devicePrices[3]}€</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <ComparisonSection />
         <FaqSection />
 

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal-page";
 import { contactInfo } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade | IPTV PT",
+export const metadata: Metadata = pageMetadata({
+  title: "Política de Privacidade",
   description:
-    "Como o IPTV PT recolhe, usa e protege os teus dados pessoais, incluindo o uso de cookies e os teus direitos ao abrigo do RGPD.",
-  alternates: { canonical: "/politica-de-privacidade" },
-  robots: { index: true, follow: true },
-};
+    "Como o IPTV PT recolhe, usa e protege os teus dados pessoais, incluindo o uso de cookies e analítica e os teus direitos ao abrigo do RGPD.",
+  path: "/politica-de-privacidade",
+});
 
 export default function PoliticaDePrivacidadePage() {
   return (

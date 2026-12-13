@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BlogCover } from "@/components/blog-cover";
 import { getPublishedPosts } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Blog IPTV Portugal — Guias, Legalidade e Tutoriais",
+export const metadata: Metadata = pageMetadata({
+  title: "Blog IPTV Portugal: Guias e Tutoriais",
   description:
-    "Artigos sobre IPTV em Portugal: guias de escolha, legalidade, instalação em Smart TV, Firestick e Android Box.",
-  alternates: { canonical: "/blog" },
-};
+    "Guias de IPTV em Portugal: como escolher, preços, legalidade e instalação na Smart TV, Firestick, Android Box e iPhone. Lê e resolve tudo hoje.",
+  path: "/blog",
+});
 
 // Revalida a cada hora — artigos agendados (com data futura) passam a
 // aparecer aqui sozinhos assim que a data chega, sem novo deploy.

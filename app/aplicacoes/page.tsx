@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -7,12 +8,12 @@ import { Icon } from "@/components/icon";
 import { appsList } from "@/lib/site-data";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "Aplicações IPTV Compatíveis | IPTV PT",
+export const metadata: Metadata = pageMetadata({
+  title: "Aplicações IPTV Compatíveis: Qual Escolher",
   description:
-    "Compara as aplicações IPTV compatíveis com a tua subscrição: IPTV Smarters Pro, TiviMate, GSE Smart IPTV, Smart IPTV, IBO Player e Flix IPTV.",
-  alternates: { canonical: "/aplicacoes" },
-};
+    "Compara as apps IPTV compatíveis com a tua subscrição: IPTV Smarters Pro, TiviMate, GSE Smart IPTV, Smart IPTV, IBO Player e Flix IPTV. Escolhe já.",
+  path: "/aplicacoes",
+});
 
 export default function AplicacoesPage() {
   const breadcrumb = {

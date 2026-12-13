@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal-page";
 import { contactInfo } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Termos e Condições | IPTV PT",
-  description: "Termos de utilização do serviço IPTV PT: subscrições, pagamentos e responsabilidades.",
-  alternates: { canonical: "/termos-e-condicoes" },
-  robots: { index: true, follow: true },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Termos e Condições",
+  description:
+    "Termos de utilização do serviço IPTV PT: subscrições, pagamentos, limites de dispositivos, cancelamento e responsabilidades de cada parte. Lê antes.",
+  path: "/termos-e-condicoes",
+});
 
 export default function TermosECondicoesPage() {
   return (

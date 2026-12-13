@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/site-header";
 import { HeroSection } from "@/components/hero-section";
 import { DeviceMarquee } from "@/components/device-marquee";
@@ -18,6 +21,11 @@ import { StructuredData } from "@/components/structured-data";
 // Revalida a cada hora — garante que artigos agendados aparecem na secção
 // de blog da homepage automaticamente, sem novo deploy.
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title: siteConfig.title, description: siteConfig.description, path: "/" }),
+  title: { absolute: siteConfig.title },
+};
 
 export default function HomePage() {
   return (

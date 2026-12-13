@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
@@ -18,20 +19,15 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post || !isPublished(post)) return {};
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt,
-      publishedTime: post.date,
-      modifiedTime: post.updated ?? post.date,
-      images: post.cover ? [{ url: post.cover }] : undefined,
-    },
-  };
+    path: `/blog/${post.slug}`,
+    image: post.cover ? { url: post.cover, width: 1200, height: 675, alt: post.title } : undefined,
+    article: { publishedTime: post.date, modifiedTime: post.updated ?? post.date },
+  });
 }
+
 
 export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const { slug } = await props.params;
@@ -53,7 +49,12 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
     ...(post.cover ? { image: `${siteConfig.url}${post.cover}` } : {}),
     inLanguage: "pt-PT",
     author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      logo: { "@type": "ImageObject", url: `${siteConfig.url}/images/logo-icon.png` },
+    },
     mainEntityOfPage: `${siteConfig.url}/blog/${post.slug}`,
   };
 
@@ -67,13 +68,14 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
     ],
   };
 
-  // As secções "h3 seguido de p" dentro do artigo funcionam como perguntas
-  // e respostas — expostas aqui como FAQPage para motores de resposta (IA) e rich results.
+  // Só os h3 que são perguntas reais ("?") seguidos de p entram no FAQPage;
+  // os links markdown [texto](/url) ficam só com o texto.
+  const plainText = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   const articleFaqs: { q: string; a: string }[] = [];
   post.content.forEach((block, i) => {
-    if (block.type === "h3") {
+    if (block.type === "h3" && block.text.trim().endsWith("?")) {
       const next = post.content[i + 1];
-      if (next?.type === "p") articleFaqs.push({ q: block.text, a: next.text });
+      if (next?.type === "p") articleFaqs.push({ q: plainText(block.text), a: plainText(next.text) });
     }
   });
   const faqSchema = articleFaqs.length > 0 ? {
@@ -86,7 +88,11 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
     })),
   } : null;
 
-  const splitIndex = Math.ceil(post.content.length / 2);
+  // A caixa "Já sabes que plano queres?" entra a meio do artigo, mas sempre
+  // antes de um h2, para nunca separar um título do seu parágrafo.
+  const middle = Math.ceil(post.content.length / 2);
+  const nextH2 = post.content.findIndex((b, i) => i >= middle && b.type === "h2");
+  const splitIndex = nextH2 === -1 ? post.content.length : nextH2;
   const firstHalf = post.content.slice(0, splitIndex);
   const secondHalf = post.content.slice(splitIndex);
 

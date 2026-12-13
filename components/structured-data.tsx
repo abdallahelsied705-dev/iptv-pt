@@ -15,10 +15,11 @@ export function StructuredData() {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/favicon.ico`,
+    alternateName: "IPTV PT",
+    logo: `${siteConfig.url}/images/logo-icon.png`,
   };
 
-  const product = productSchema(`${siteConfig.url}/#planos`);
+  const product = productSchema(`${siteConfig.url}/planos`);
 
   const faqPage = {
     "@context": "https://schema.org",

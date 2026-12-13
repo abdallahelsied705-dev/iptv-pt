@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal-page";
 import { contactInfo } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Política de Reembolso | IPTV PT",
+export const metadata: Metadata = pageMetadata({
+  title: "Política de Reembolso",
   description:
-    "Condições de reembolso e cancelamento dos planos IPTV PT: prazos, problemas técnicos cobertos e como pedir a devolução.",
-  alternates: { canonical: "/politica-de-reembolso" },
-  robots: { index: true, follow: true },
-};
+    "Condições de reembolso e cancelamento dos planos IPTV PT: prazos, problemas técnicos cobertos e como pedir a devolução por WhatsApp, passo a passo.",
+  path: "/politica-de-reembolso",
+});
 
 export default function PoliticaDeReembolsoPage() {
   return (
@@ -43,7 +43,7 @@ export default function PoliticaDeReembolsoPage() {
       <p>
         Envia-nos uma mensagem pelo WhatsApp ou por{" "}
         <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a> a explicar a situação.
-        Respondemos normalmente dentro de 24 horas.
+        A análise do pedido fica normalmente concluída em 24 horas; o suporte técnico continua disponível 24/7.
       </p>
 
       <h2>5. O que não é coberto</h2>

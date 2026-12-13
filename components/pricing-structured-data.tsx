@@ -11,11 +11,12 @@ export function productSchema(offerUrl: string) {
     image: `${siteConfig.url}/images/og-image.png`,
     sku: "iptv-pt-subscricao",
     brand: { "@type": "Brand", name: siteConfig.name },
-    offers: pricingPlans.map((plan) => ({
+    // Uma oferta por duração e por número de dispositivos (1, 2 ou 3): 12 no total.
+    offers: pricingPlans.flatMap((plan) => ([1, 2, 3] as const).map((devices) => ({
       "@type": "Offer",
-      name: `Plano ${plan.name}`,
-      sku: `iptv-pt-${plan.id}`,
-      price: plan.price.replace(",", "."),
+      name: `Plano ${plan.name} — ${devices} ${devices === 1 ? "dispositivo" : "dispositivos"}`,
+      sku: `iptv-pt-${plan.id}-${devices}d`,
+      price: plan.devicePrices[devices].replace(",", "."),
       priceCurrency: "EUR",
       priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
@@ -41,7 +42,7 @@ export function productSchema(offerUrl: string) {
           transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
         },
       },
-    })),
+    }))),
   };
 }
 

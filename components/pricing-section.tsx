@@ -10,7 +10,7 @@ export function PricingSection({ showDetailsLink = false }: { showDetailsLink?: 
         <p className="eyebrow">PLANOS E PREÇOS</p>
         <h2>Escolhe a duração. O preço é sempre claro.</h2>
         <p className="section-sub">
-          Preços de referência com base na média de mercado em Portugal — sem custos escondidos.
+          Preços finais em euros, sem fidelização e sem custos escondidos.
           Ajusta o número de dispositivos e envia o pedido direto para o WhatsApp.
         </p>
       </Reveal>

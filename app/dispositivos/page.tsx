@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -7,12 +8,12 @@ import { Icon } from "@/components/icon";
 import { devicesList } from "@/lib/site-data";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "Instalar IPTV em Todos os Dispositivos | IPTV PT",
+export const metadata: Metadata = pageMetadata({
+  title: "Instalar IPTV em Todos os Dispositivos",
   description:
     "Guia completo para instalar IPTV na Smart TV Samsung/LG, Fire TV Stick, Android TV Box, iPhone, iPad, Android, PC, Mac e MAG Box, passo a passo.",
-  alternates: { canonical: "/dispositivos" },
-};
+  path: "/dispositivos",
+});
 
 export default function DispositivosPage() {
   const breadcrumb = {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,12 +9,12 @@ import { WhatsAppGlyph, TelegramGlyph } from "@/components/brand-icons";
 import { contactInfo, whatsappUrl } from "@/lib/site-data";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "Contacto e Suporte | IPTV PT",
+export const metadata: Metadata = pageMetadata({
+  title: "Contacto e Suporte 24/7",
   description:
-    "Fala com a equipa do IPTV PT por WhatsApp, Telegram ou e-mail. Suporte em português para dúvidas sobre planos, instalação e pagamentos.",
-  alternates: { canonical: "/contacto" },
-};
+    "Fala com a equipa do IPTV PT por WhatsApp, Telegram ou e-mail. Suporte 24/7 em português para dúvidas sobre planos, instalação e pagamentos.",
+  path: "/contacto",
+});
 
 const channels = [
   {
@@ -61,7 +62,7 @@ export default function ContactoPage() {
           <p className="eyebrow">ESTAMOS AQUI PARA AJUDAR</p>
           <h1 className="page-title">Fala com uma pessoa real, não com um robô.</h1>
           <p className="lead" style={{ marginTop: 12, maxWidth: 640 }}>
-            Escolhe o canal que preferires. Respondemos em português, todos os dias.
+            Escolhe o canal que preferires. Respondemos em português, 24 horas por dia, todos os dias.
           </p>
         </section>
 
