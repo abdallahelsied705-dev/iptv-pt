@@ -2,8 +2,8 @@
  * Dados de contacto — placeholders. Substituir pelos canais reais antes do lançamento.
  */
 export const contactInfo = {
-  whatsapp: "+212 710 141 872",
-  whatsappLink: "https://wa.me/212710141872",
+  whatsapp: "+212 707 711 512",
+  whatsappLink: "https://wa.me/212707711512",
   telegram: "https://t.me/iptvpt",
   email: "suporte@iptv-pt.pt",
   city: "Lisboa",
