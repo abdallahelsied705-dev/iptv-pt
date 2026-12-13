@@ -3289,6 +3289,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min",
     category: "Tutoriais",
     coverIcon: "monitorsmartphone",
+    cover: "/images/smart-iptv-siptv-ativar-samsung-lg.webp",
     content: [
       { type: "p", text: "Referência rápida para pôr o Smart IPTV a funcionar. Cada secção corresponde a uma etapa; segue-as pela ordem." },
       { type: "h2", text: "1. Requisitos" },
@@ -3352,6 +3353,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Desporto",
     coverIcon: "signal",
+    cover: "/images/iptv-para-ver-futebol-portugal.webp",
     content: [
       { type: "p", text: "Há uma regra que qualquer adepto aprende depressa: o golo acontece sempre no segundo em que a imagem congela. Se estás a pensar em IPTV para ver futebol, este guia é sobre evitar exatamente esse momento. Sem teoria a mais — só o que conta num sábado à noite com o estádio cheio e o sofá ocupado." },
       { type: "h2", text: "Que canais precisas para ver futebol em Portugal?" },
@@ -3404,6 +3406,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min",
     category: "Comparações",
     coverIcon: "appwindow",
+    cover: "/images/set-iptv-net-iptv-duplex-hot-iptv.webp",
     content: [
       { type: "p", text: "Quando uma Smart TV não tem o IBO Player nem o Smart IPTV na loja, estes quatro nomes aparecem quase sempre como alternativa. À primeira vista parecem intermutáveis, e em grande parte são. Esta comparação separa o que é igual do que muda, para decidires depressa." },
       { type: "h2", text: "O que têm todas em comum" },
@@ -3460,6 +3463,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min",
     category: "Guias",
     coverIcon: "flag",
+    cover: "/images/iptv-brasil-canais-brasileiros-portugal.webp",
     content: [
       { type: "p", text: "A comunidade brasileira é uma das maiores de Portugal, e muita gente conhece bem a sensação: a casa nova, a rua nova — e a novela, o jogo do Brasileirão ou o programa de domingo que fazem falta. A boa notícia é que o IPTV permite ver canais do Brasil em Portugal sem antena parabólica nem complicações. Este guia é para ti." },
       { type: "h2", text: "Como funciona ver canais brasileiros em Portugal" },
@@ -3503,6 +3507,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min",
     category: "Guias",
     coverIcon: "laptop",
+    cover: "/images/iptv-org-github-playlists-publicas.webp",
     content: [
       { type: "p", text: "Quem pesquisa \"free IPTV playlist GitHub\" acaba quase sempre no mesmo sítio: o repositório iptv-org. Fomos ver o que lá está, como funciona por dentro e o que um utilizador em Portugal pode, realisticamente, esperar dele. Spoiler: é um projeto interessante, mas não é aquilo que muitos vídeos prometem." },
       { type: "h2", text: "O que é o iptv-org?" },
@@ -3547,6 +3552,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min",
     category: "Guias",
     coverIcon: "monitorplay",
+    cover: "/images/ver-tv-online-portugal-opcoes.webp",
     content: [
       { type: "p", text: "Ver televisão já não exige uma box da operadora ligada à sala. Hoje, quem quer ver TV online em Portugal tem várias opções, umas gratuitas, outras pagas, cada uma com limites diferentes. Reunimos aqui um retrato neutro de cada caminho, para que possas escolher com informação." },
       { type: "h2", text: "RTP Play: o ponto de partida gratuito" },
@@ -3593,6 +3599,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min",
     category: "Comparações",
     coverIcon: "playcircle",
+    cover: "/images/tivimate-vs-iptv-smarters-pro.webp",
     content: [
       { type: "p", text: "É a discussão que mais se repete em fóruns de IPTV: TiviMate ou IPTV Smarters Pro? Em vez de declarar um vencedor logo à partida, pusemos as duas apps em debate — primeiro os melhores argumentos de cada lado, depois o veredito." },
       { type: "h2", text: "Os argumentos a favor do TiviMate" },
@@ -3647,6 +3654,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min",
     category: "Tutoriais",
     coverIcon: "chat",
+    cover: "/images/colocar-lista-iptv-smart-tv-lg.webp",
     content: [
       { type: "p", text: "Muitas das mensagens que recebemos começam da mesma forma: \"Tenho uma LG, como ponho a lista?\". Para tornar este guia mais fácil de seguir, contamos o processo como uma conversa típica de suporte, com as perguntas que costumam surgir pelo caminho. Os passos são os mesmos para qualquer LG com webOS." },
       { type: "h2", text: "\"Tenho uma Smart TV LG. Por onde começo?\"" },
