@@ -40,7 +40,7 @@ export default function PlanosPage() {
           <p className="eyebrow">AINDA COM DÚVIDAS?</p>
           <h2>Consulta os nossos guias antes de decidir.</h2>
           <p className="section-sub">
-            Explica-mos legalidade, instalação e compatibilidade de dispositivos no nosso blog.
+            Explicamos legalidade, instalação e compatibilidade de dispositivos no nosso blog.
           </p>
           <div className="actions" style={{ justifyContent: "center", marginTop: 28 }}>
             <Link className="button primary" href="/blog">Ver artigos do blog <span>→</span></Link>
