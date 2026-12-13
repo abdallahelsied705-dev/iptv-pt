@@ -1,9 +1,26 @@
 import Link from "next/link";
-import { getPublishedPosts } from "@/lib/site-data";
+import { blogPosts, getPublishedPosts, isPublished } from "@/lib/site-data";
 import { Reveal } from "@/components/reveal";
 import { BlogCover } from "@/components/blog-cover";
 
+const essentialGuides: { slug: string; label: string }[] = [
+  { slug: "quanto-custa-iptv-portugal-2026", label: "Quanto custa o IPTV em Portugal" },
+  { slug: "melhor-iptv-portugal-2026", label: "Como escolher o melhor IPTV em Portugal" },
+  { slug: "como-instalar-iptv-smart-tv", label: "Instalar IPTV na Smart TV Samsung e LG" },
+  { slug: "melhores-apps-iptv-smart-tv-2026", label: "Melhores apps IPTV para Smart TV" },
+  { slug: "iptv-firestick-portugal", label: "IPTV no Firestick passo a passo" },
+  { slug: "liga-portugal-iptv-2026", label: "Ver a Liga Portugal com IPTV" },
+  { slug: "sport-tv-eleven-benfica-tv-iptv", label: "Sport TV, Eleven e Benfica TV com IPTV" },
+  { slug: "iptv-e-legal-em-portugal", label: "IPTV é legal em Portugal?" },
+  { slug: "m3u-vs-xtream-codes", label: "M3U ou Xtream Codes: a diferença" },
+  { slug: "guia-definitivo-iptv-portugal-2026", label: "Guia completo de IPTV em Portugal" },
+];
+
 export function BlogPreviewSection() {
+  const guides = essentialGuides.filter((g) => {
+    const post = blogPosts.find((p) => p.slug === g.slug);
+    return post && isPublished(post);
+  });
   const latest = getPublishedPosts().slice(0, 3);
   return (
     <section className="section dark" id="blog-preview">
@@ -30,6 +47,18 @@ export function BlogPreviewSection() {
             </Reveal>
           ))}
         </div>
+        {guides.length > 0 && (
+          <nav className="essential-guides" aria-label="Guias essenciais de IPTV">
+            <h3>Guias essenciais</h3>
+            <ul>
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/blog/${g.slug}`}>{g.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </section>
   );

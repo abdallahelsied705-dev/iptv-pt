@@ -145,6 +145,12 @@ footer { color:#a8b4c8; background:#050d19; }
 .split-align-start { align-items:flex-start; }
 .blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px; }
 .blog-grid-index { margin-top:8px; }
+.essential-guides { margin-top:36px; padding-top:28px; border-top:1px solid rgba(255,255,255,.14); }
+.essential-guides h3 { margin:0 0 14px; font-size:18px; }
+.essential-guides ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 28px; }
+.essential-guides a { color:inherit; opacity:.88; text-decoration:underline; text-underline-offset:3px; }
+.essential-guides a:hover { opacity:1; }
+@media (max-width:700px) { .essential-guides ul { grid-template-columns:1fr; } }
 .blog-card { display:block; padding:26px; border-radius:20px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); transition:transform .3s ease, background .3s ease; }
 .blog-grid-index .blog-card { background:#fff; border-color:var(--line); box-shadow:0 20px 50px rgba(16,29,52,.06); }
 .blog-card:hover { transform:translateY(-5px); background:rgba(255,255,255,.1); }

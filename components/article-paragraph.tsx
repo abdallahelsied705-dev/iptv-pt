@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { ContentBlock } from "@/lib/site-data";
+import { blogPosts, isPublished, type ContentBlock } from "@/lib/site-data";
 
 const LINK_PATTERN = /\[([^\]]+)\]\(([^)]+)\)/g;
 
@@ -16,7 +16,12 @@ function renderWithLinks(text: string): ReactNode[] {
     if (match.index > lastIndex) {
       parts.push(text.slice(lastIndex, match.index));
     }
-    if (url.startsWith("/")) {
+    const blogSlug = url.match(/^\/blog\/([a-z0-9-]+)/)?.[1];
+    const target = blogSlug ? blogPosts.find((p) => p.slug === blogSlug) : undefined;
+    if (target && !isPublished(target)) {
+      // Artigo agendado: mostra só o texto até à data de publicação, para não criar links 404.
+      parts.push(label);
+    } else if (url.startsWith("/")) {
       parts.push(
         <Link key={key++} href={url}>
           {label}
