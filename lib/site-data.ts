@@ -2763,6 +2763,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "6 min",
     category: "Tutoriais",
     coverIcon: "appwindow",
+    cover: "/images/iptv-smarters-pro-como-instalar-configurar.webp",
     content: [
       { type: "p", text: "O IPTV Smarters Pro é a app que mais fornecedores recomendam a quem está a começar, e por uma boa razão: funciona em quase todos os ecrãs da casa com a mesma interface. Neste guia vamos devagar, um passo de cada vez. Não precisas de conhecimentos técnicos, só dos dados de acesso que o teu fornecedor te enviou e de uns dez minutos." },
       { type: "h2", text: "O que é o IPTV Smarters Pro, e o que não é" },
@@ -2824,6 +2825,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Legal",
     coverIcon: "shield",
+    cover: "/images/listas-iptv-m3u-portugal.webp",
     content: [
       { type: "p", text: "Pesquisa \"listas IPTV M3U Portugal\" e encontras centenas de páginas a prometer a lista \"definitiva\", \"atualizada hoje\" e \"100% a funcionar\". Fomos ver o que está por trás destas promessas. A conclusão, adiantamos já, é menos glamorosa do que os títulos sugerem." },
       { type: "h2", text: "O que é, ao certo, uma lista M3U?" },
@@ -2871,6 +2873,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Comparações",
     coverIcon: "playcircle",
+    cover: "/images/melhor-iptv-player-2026.webp",
     content: [
       { type: "p", text: "Há centenas de IPTV players. A maioria não merece o teu tempo. Testar meia dúzia de apps até acertar é a forma mais rápida de desistir do IPTV antes de começar. Por isso, vamos direto ao assunto: seis apps, uma frase sobre cada, e para quem serve." },
       { type: "h2", text: "A tabela que resume tudo" },
@@ -2923,6 +2926,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Guias",
     coverIcon: "check",
+    cover: "/images/teste-iptv-gratis-portugal.webp",
     content: [
       { type: "p", text: "Imagina que são 18h de uma sexta-feira e acabaste de receber os dados de um teste IPTV grátis de 24 horas. O relógio começou a contar. A maioria das pessoas abre dois ou três canais, vê que funcionam e dá o teste por concluído. É exatamente aí que se perde a oportunidade. Este é o plano que propomos, hora a hora, para que as 24 horas te digam tudo o que precisas de saber." },
       { type: "h2", text: "Hora 0: instalar sem pressas" },
@@ -2975,6 +2979,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Guias",
     coverIcon: "tv",
+    cover: "/images/o-que-e-iptv-como-funciona.webp",
     content: [
       { type: "p", text: "Se alguém te perguntasse o que é IPTV e tivesses de responder num elevador, dirias: é televisão que chega pela internet. Simples. Mas vale a pena ir um pouco mais fundo, porque perceber como funciona ajuda a escolher melhor e a resolver problemas sozinho." },
       { type: "h2", text: "O que significa IPTV?" },
@@ -3027,6 +3032,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Comparações",
     coverIcon: "box",
+    cover: "/images/melhor-box-iptv-2026.webp",
     content: [
       { type: "p", text: "Vamos ser francos: a pergunta \"qual é a melhor box IPTV?\" tem uma resposta mais curta do que as lojas gostariam. A maioria das pessoas não precisa do aparelho mais caro da prateleira, e algumas nem precisam de box nenhuma. Esta é a nossa opinião, depois de anos a configurar clientes em todo o tipo de televisões." },
       { type: "h2", text: "Antes de comprar: precisas mesmo de uma box?" },
@@ -3073,6 +3079,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Guias",
     coverIcon: "monitorplay",
+    cover: "/images/iptv-4k-portugal-o-que-precisas.webp",
     content: [
       { type: "p", text: "\"4K\" é provavelmente a palavra mais usada nos anúncios de IPTV — e a mais mal explicada. Há quem pague a pensar que vai ver tudo em ultra alta definição e acabe a ver exatamente o mesmo que antes. Vamos separar o que é marketing do que é técnica, mito a mito." },
       { type: "h2", text: "Mito 1: \"Com IPTV 4K, todos os canais são em 4K\"" },
@@ -3116,6 +3123,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Tutoriais",
     coverIcon: "laptop",
+    cover: "/images/iptv-kodi-como-configurar.webp",
     content: [
       { type: "p", text: "O Kodi é poderoso, gratuito e funciona em quase tudo — de um PC Windows a uma Android TV Box. Também é o leitor que mais dúvidas gera quando o assunto é IPTV. Este guia está organizado ao contrário do habitual: começamos pela configuração base e depois vamos direto aos problemas, cada um com causa e solução." },
       { type: "h2", text: "Configuração base: adicionar a lista IPTV no Kodi" },
@@ -3166,6 +3174,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min",
     category: "Tutoriais",
     coverIcon: "laptop",
+    cover: "/images/ver-iptv-no-pc-windows-mac.webp",
     content: [
       { type: "p", text: "Respostas curtas, sem rodeios. Se procuras como ver IPTV no PC, a pergunta que tens está muito provavelmente aqui." },
       { type: "h2", text: "Qual é a forma mais rápida de ver IPTV no PC?" },
@@ -3217,6 +3226,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min",
     category: "Guias",
     coverIcon: "shield",
+    cover: "/images/comprar-iptv-portugal-seguranca.webp",
     content: [
       { type: "p", text: "Quem compra IPTV pela primeira vez costuma fazê-lo com pressa: o jogo é hoje à noite, o anúncio parece bom, o pagamento é rápido. É exatamente nessa pressa que se perdem dinheiro e paciência. Este guia é a lista de verificação que gostaríamos que todos os consumidores lessem antes de carregar em \"pagar\" — connosco ou com qualquer outro fornecedor." },
       { type: "h2", text: "Os sinais de alerta que deves conhecer" },
