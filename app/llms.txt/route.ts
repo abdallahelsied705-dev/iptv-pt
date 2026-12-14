@@ -58,3 +58,9 @@ ${posts}
     },
   });
 }
+
+// Pedidos HEAD (verificadores e alguns bots) recebem os mesmos cabeçalhos, sem corpo.
+export function HEAD() {
+  const res = GET();
+  return new Response(null, { status: res.status, headers: res.headers });
+}
