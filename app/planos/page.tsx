@@ -63,6 +63,29 @@ export default function PlanosPage() {
           </div>
         </section>
 
+        <section className="section shell" style={{ paddingTop: 0 }}>
+          <h2>Como comprar IPTV em Portugal, em 3 passos</h2>
+          <p className="section-sub" style={{ maxWidth: 760 }}>
+            Comprar IPTV connosco demora poucos minutos e não tem fidelização. Se preferires confirmar
+            primeiro a estabilidade, pede um teste antes de pagar.
+          </p>
+          <ol className="section-sub" style={{ maxWidth: 760, marginTop: 16, paddingLeft: 20, lineHeight: 1.7 }}>
+            <li>
+              <strong>Escolhe a duração e o número de ecrãs</strong> na tabela acima: 1, 2 ou 3
+              dispositivos em simultâneo, de 1 a 12 meses.
+            </li>
+            <li>
+              <strong>Envia o pedido pelo WhatsApp</strong> no botão do plano e paga por cartão
+              (Visa ou Mastercard) ou, em alternativa, por PayPal.
+            </li>
+            <li>
+              <strong>Recebe os dados de acesso e instala a app</strong> no teu aparelho: vê as{" "}
+              <Link href="/aplicacoes">aplicações IPTV compatíveis</Link> e o{" "}
+              <Link href="/dispositivos">guia de dispositivos</Link>.
+            </li>
+          </ol>
+        </section>
+
         <ComparisonSection />
         <FaqSection />
 

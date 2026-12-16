@@ -35,7 +35,7 @@ export default function AplicacoesPage() {
             <Link href="/">Início</Link> / <span>Aplicações</span>
           </nav>
           <p className="eyebrow">APLICAÇÕES COMPATÍVEIS</p>
-          <h1 className="page-title">A tua subscrição funciona em qualquer uma destas apps.</h1>
+          <h1 className="page-title">Aplicações IPTV compatíveis: a tua subscrição funciona em qualquer uma destas apps.</h1>
           <p className="lead" style={{ marginTop: 12, maxWidth: 680 }}>
             Não vendemos nenhuma destas aplicações — são apps de terceiros que interpretam a tua
             lista de canais. Escolhe a que melhor se adapta ao teu dispositivo.
