@@ -42,9 +42,26 @@ export default function SobreNosPage() {
     ],
   };
 
+  const aboutPage = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `Sobre a ${siteConfig.brand}`,
+    url: `${siteConfig.url}/sobre-nos`,
+    inLanguage: "pt-PT",
+    mainEntity: {
+      "@type": "Organization",
+      name: siteConfig.brand,
+      alternateName: siteConfig.brandAlt,
+      url: siteConfig.url,
+      logo: `${siteConfig.url}/images/logo-icon.png`,
+      sameAs: siteConfig.social.map((s) => s.url),
+    },
+  };
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPage) }} />
       <SiteHeader />
       <main>
         <section className="section shell" style={{ paddingBottom: 0 }}>
@@ -71,6 +88,36 @@ export default function SobreNosPage() {
               preços reais, explicar o que está incluído e ajudar-te a escolher o plano certo —
               mesmo que isso signifique dizer-te para testares antes de te comprometeres a um ano.
             </p>
+          </Reveal>
+        </section>
+
+        <section className="section shell" id="a-marca" style={{ paddingTop: 0 }}>
+          <Reveal>
+            <p className="eyebrow">A MARCA</p>
+            <h2>IPTV PT: o nome, o site e onde nos encontras.</h2>
+            <p style={{ maxWidth: 720, color: "var(--muted)", fontSize: 16.5, lineHeight: 1.8, marginTop: 8 }}>
+              A <strong>IPTV PT</strong> (também conhecida como IPTV Portugal) é um serviço de
+              televisão pela internet para quem vive em Portugal, com site oficial em{" "}
+              <Link href="/">iptv-pt.pt</Link>. Reúne mais de 25.000 canais e 120.000 filmes e
+              séries em qualidade até 4K, funciona em Smart TV, Fire TV Stick, Android TV Box,
+              telemóvel e computador, não tem fidelização e tem suporte 24/7 em português.
+            </p>
+            <p style={{ maxWidth: 720, color: "var(--muted)", fontSize: 16.5, lineHeight: 1.8, marginTop: 12 }}>
+              Usamos o mesmo nome, o mesmo logótipo e a mesma ligação para este site em todos os
+              perfis oficiais. É lá que publicamos tutoriais curtos, respostas a dúvidas e
+              novidades. Se encontrares outra conta a usar o nome IPTV PT que não esteja nesta
+              lista, não é nossa: confirma sempre aqui no site.
+            </p>
+            <ul className="brand-profiles" aria-label="Perfis oficiais da IPTV PT">
+              {siteConfig.social.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="me noopener noreferrer">
+                    <strong>{s.label}</strong>
+                    <span>{s.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </section>
 
