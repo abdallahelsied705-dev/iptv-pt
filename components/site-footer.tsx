@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { contactInfo } from "@/lib/site-data";
+import { siteConfig } from "@/config/site";
 
 export function SiteFooter() {
   return (
@@ -14,6 +15,13 @@ export function SiteFooter() {
             IPTV PT
           </span>
           <p>Informação clara sobre IPTV em Portugal — planos, dispositivos e guias em português.</p>
+          <nav className="footer-social" aria-label="Redes sociais da IPTV PT">
+            {siteConfig.social.map((s) => (
+              <a key={s.url} href={s.url} target="_blank" rel="me noopener noreferrer">
+                {s.label}
+              </a>
+            ))}
+          </nav>
         </div>
         <div>
           <h4>Navegação</h4>

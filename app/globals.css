@@ -196,6 +196,9 @@ footer { color:#a8b4c8; background:#050d19; }
 .footer-grid h4 { margin:0 0 16px; color:#fff; font-size:13px; text-transform:uppercase; letter-spacing:.06em; }
 .footer-grid a { display:block; margin-bottom:10px; color:#aab9cf; font-size:14px; }
 .footer-grid a:hover { color:#fff; }
+.footer-social { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; max-width:300px; }
+.footer-grid .footer-social a { display:inline-block; margin:0; padding:6px 12px; border:1px solid #1f3350; border-radius:999px; color:#cfe9da; font-size:12.5px; line-height:1.2; }
+.footer-grid .footer-social a:hover { border-color:#4ade80; color:#fff; }
 .footer-legal { margin:0; color:#8b98af; font-size:12.5px; line-height:1.7; }
 
 /* ===== Responsive ===== */

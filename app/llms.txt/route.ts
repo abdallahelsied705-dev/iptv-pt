@@ -39,6 +39,10 @@ ${plans}
 - [Contacto](${u}/contacto): WhatsApp, Telegram e e-mail do suporte
 - [Sobre nós](${u}/sobre-nos): quem somos e como trabalhamos
 
+## Perfis oficiais
+
+${siteConfig.social.map((s) => `- [${s.label}](${s.url})`).join("\n")}
+
 ## Artigos do blog
 
 ${posts}
