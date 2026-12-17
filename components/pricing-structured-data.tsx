@@ -1,4 +1,4 @@
-import { pricingPlans } from "@/lib/site-data";
+import { PRICES_VALID_FROM, pricingPlans } from "@/lib/site-data";
 import { siteConfig } from "@/config/site";
 
 /** Product + Offers partilhado pela página inicial e por /planos. */
@@ -18,6 +18,7 @@ export function productSchema(offerUrl: string) {
       sku: `iptv-pt-${plan.id}-${devices}d`,
       price: plan.devicePrices[devices].replace(",", "."),
       priceCurrency: "EUR",
+      validFrom: PRICES_VALID_FROM,
       priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",

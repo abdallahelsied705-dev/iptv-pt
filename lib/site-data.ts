@@ -240,6 +240,9 @@ type PricingPlan = {
   durationLabel: string;
 };
 
+/** Data em que os preços atuais entraram em vigor (schema Offer.validFrom). Atualizar sempre que os preços mudarem. */
+export const PRICES_VALID_FROM = "2026-12-13";
+
 export const pricingPlans: PricingPlan[] = [
   {
     id: "mensal",
