@@ -17,6 +17,7 @@ export function StructuredData() {
     name: siteConfig.brand,
     url: siteConfig.url,
     alternateName: siteConfig.brandAlt,
+    sameAs: siteConfig.sameAs,
     logo: `${siteConfig.url}/images/logo-icon.png`,
     email: contactInfo.email,
     address: { "@type": "PostalAddress", addressLocality: contactInfo.city, addressCountry: contactInfo.country },
