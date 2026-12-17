@@ -28,7 +28,7 @@ export function pageMetadata(opts: {
     title,
     description,
     url: path,
-    siteName: siteConfig.name,
+    siteName: siteConfig.brand,
     locale: siteConfig.locale,
     images: [image],
   };

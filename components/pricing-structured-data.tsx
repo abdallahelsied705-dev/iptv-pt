@@ -10,7 +10,7 @@ export function productSchema(offerUrl: string) {
     description: siteConfig.description,
     image: `${siteConfig.url}/images/og-image.png`,
     sku: "iptv-pt-subscricao",
-    brand: { "@type": "Brand", name: siteConfig.name },
+    brand: { "@type": "Brand", name: siteConfig.brand },
     // Uma oferta por duração e por número de dispositivos (1, 2 ou 3): 12 no total.
     offers: pricingPlans.flatMap((plan) => ([1, 2, 3] as const).map((devices) => ({
       "@type": "Offer",
@@ -22,7 +22,7 @@ export function productSchema(offerUrl: string) {
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       url: offerUrl,
-      seller: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+      seller: { "@type": "Organization", name: siteConfig.brand, url: siteConfig.url },
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "PT",

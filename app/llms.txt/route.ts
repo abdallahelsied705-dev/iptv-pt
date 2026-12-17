@@ -21,7 +21,7 @@ export function GET() {
     .map((p) => `- [${oneLine(p.title)}](${u}/blog/${p.slug}): ${oneLine(p.excerpt)}`)
     .join("\n");
 
-  const body = `# ${siteConfig.name}
+  const body = `# ${siteConfig.brand} (${siteConfig.brandAlt})
 
 > ${oneLine(siteConfig.description)}
 

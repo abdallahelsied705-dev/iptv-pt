@@ -48,10 +48,10 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
     dateModified: post.updated ?? post.date,
     ...(post.cover ? { image: `${siteConfig.url}${post.cover}` } : {}),
     inLanguage: "pt-PT",
-    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    author: { "@type": "Organization", name: siteConfig.brand, url: siteConfig.url },
     publisher: {
       "@type": "Organization",
-      name: siteConfig.name,
+      name: siteConfig.brand,
       url: siteConfig.url,
       logo: { "@type": "ImageObject", url: `${siteConfig.url}/images/logo-icon.png` },
     },

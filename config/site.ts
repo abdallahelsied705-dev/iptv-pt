@@ -1,5 +1,8 @@
 export const siteConfig = {
   name: "IPTV Portugal",
+  /** Nome da marca (schema, og:site_name). O name acima fica nos títulos por causa da palavra-chave. */
+  brand: "IPTV PT",
+  brandAlt: "IPTV Portugal",
   domain: "iptv-pt.pt",
   url: "https://iptv-pt.pt",
   locale: "pt_PT",

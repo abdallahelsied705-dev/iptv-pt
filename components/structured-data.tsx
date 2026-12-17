@@ -6,16 +6,17 @@ export function StructuredData() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteConfig.name,
+    name: siteConfig.brand,
+    alternateName: siteConfig.brandAlt,
     url: siteConfig.url,
   };
 
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: siteConfig.name,
+    name: siteConfig.brand,
     url: siteConfig.url,
-    alternateName: "IPTV PT",
+    alternateName: siteConfig.brandAlt,
     logo: `${siteConfig.url}/images/logo-icon.png`,
     email: contactInfo.email,
     address: { "@type": "PostalAddress", addressLocality: contactInfo.city, addressCountry: contactInfo.country },
