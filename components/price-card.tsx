@@ -5,6 +5,7 @@ import { Icon } from "@/components/icon";
 import { whatsappUrl } from "@/lib/site-data";
 import { gaEvent } from "@/lib/gtag";
 import { siteConfig } from "@/config/site";
+import { PROMO, usePromo } from "@/lib/promo";
 
 type Plan = {
   id: string;
@@ -30,24 +31,42 @@ function toPt(value: number) {
 
 export function PriceCard({ plan }: { plan: Plan }) {
   const [devices, setDevices] = useState<1 | 2 | 3>(1);
-  const total = toNumber(plan.devicePrices[devices]);
   const months = Number.parseInt(plan.durationLabel, 10);
+  const promo = usePromo();
+  const bonus = promo ? (PROMO.bonus[months] ?? 0) : 0;
+  const normal = toNumber(plan.devicePrices[devices]);
+  const cut = promo && !bonus && PROMO.discount[months] !== undefined;
+  const total = bonus
+    ? Math.round(normal * (PROMO.priceMultiplier[months] ?? 1))
+    : cut
+      ? Math.round(normal * PROMO.discount[months])
+      : normal;
+  const totalMonths = months + bonus;
 
   const message =
     `Olá! 👋 Quero subscrever o plano ${plan.name} (${plan.durationLabel}) ` +
     `do ${siteConfig.name} para ${devices} dispositivo${devices > 1 ? "s" : ""} em simultâneo.\n\n` +
-    `💰 Preço: €${toPt(total)}${plan.period}\n\nGostaria de receber o link de pagamento.`;
+    `💰 Preço: €${toPt(total)}${plan.period}\n` +
+    (bonus ? `🎄 Oferta de Natal: +${bonus} ${bonus > 1 ? "meses grátis" : "mês grátis"} (${totalMonths} meses no total)\n` : "") +
+    `\nGostaria de receber o link de pagamento.`;
 
   const whatsappHref = whatsappUrl(message);
 
   return (
-    <article className={`price-card${plan.highlight ? " price-card-highlight" : ""}`}>
+    <article className={`price-card${plan.highlight ? " price-card-highlight" : ""}${bonus || cut ? " xmas-card" : ""}`}>
+      {cut ? <span className="xmas-ribbon">🎄 Oferta de Natal</span> : null}
+      {bonus ? <span className="xmas-ribbon">🎁 +{bonus} {bonus > 1 ? "meses grátis" : "mês grátis"}</span> : null}
       {plan.badge ? <span className="price-badge">{plan.badge}</span> : null}
       <h3>{plan.name}</h3>
       <p className="price-amount">
         <span>€</span>{toPt(total)}<small>{plan.period}</small>
+        {cut ? <s className="xmas-was">€{toPt(normal)}</s> : null}
       </p>
-      <p className="price-note">{months === 1 ? "Preço total" : `≈ €${toPt(total / months)}/mês`}</p>
+      <p className="price-note">{months === 1
+          ? "Preço total"
+          : bonus
+            ? `${totalMonths} meses · ≈ €${toPt(total / totalMonths)}/mês`
+            : `≈ €${toPt(total / months)}/mês`}</p>
 
       <div className="device-stepper">
         <span className="device-stepper-label">Dispositivos em simultâneo</span>
