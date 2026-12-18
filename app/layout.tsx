@@ -6,6 +6,8 @@ import { ScrollToTop } from "@/components/scroll-to-top";
 import { CookieBanner } from "@/components/cookie-banner";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { ConsentedAnalytics } from "@/components/consented-analytics";
+import { ChristmasPromo } from "@/components/christmas-promo";
+import { PROMO } from "@/lib/promo-config";
 import "./globals.css";
 
 const geist = Geist({
@@ -42,7 +44,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-PT" className={geist.variable}>
+    <html lang="pt-PT" className={geist.variable} suppressHydrationWarning>
+      <head>
+        {/* Evita o flash de cores: aplica o tema de Natal antes da primeira pintura. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(${PROMO.enabled}&&Date.now()<${new Date(PROMO.endsAt).getTime()})document.documentElement.dataset.xmas="a"`,
+          }}
+        />
+      </head>
       <body>
         {children}
         <WhatsAppFloat />
@@ -50,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CookieBanner />
         <GoogleAnalytics />
         <ConsentedAnalytics />
+        <ChristmasPromo />
       </body>
     </html>
   );

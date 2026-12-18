@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { HeroXmas } from "@/components/hero-xmas";
 
 export function HeroSection() {
   return (
@@ -31,6 +32,7 @@ export function HeroSection() {
             className="hero-banner-img"
             sizes="(max-width: 800px) 100vw, 50vw"
           />
+          <HeroXmas />
           <div className="device-card card-one">📺 Smart TV</div>
           <div className="device-card card-two">📱 Mobile</div>
           <div className="device-card card-three">🎬 4K</div>
