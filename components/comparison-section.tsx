@@ -8,7 +8,7 @@ export function ComparisonSection() {
       <div className="shell">
         <Reveal>
           <p className="eyebrow">IPTV VS. TV TRADICIONAL</p>
-          <h2>A mesma televisão, sem o preço da operadora.</h2>
+          <h2>IPTV Portugal vs. MEO, NOS e Vodafone: a mesma televisão, sem o preço da operadora.</h2>
         </Reveal>
         <div className="compare-split">
           <Reveal delay={60} className="compare-visual">

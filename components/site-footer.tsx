@@ -27,6 +27,7 @@ export function SiteFooter() {
           <h4>Navegação</h4>
           <Link href="/#vantagens">Vantagens</Link>
           <Link href="/#canais">Canais</Link>
+          <Link href="/lista-iptv-portugal">Lista IPTV Portugal</Link>
           <Link href="/aplicacoes">Aplicações</Link>
           <Link href="/dispositivos">Dispositivos</Link>
           <Link href="/planos">Planos</Link>

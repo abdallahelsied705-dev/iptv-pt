@@ -23,6 +23,20 @@ export function StructuredData() {
     address: { "@type": "PostalAddress", addressLocality: contactInfo.city, addressCountry: contactInfo.country },
   };
 
+  // Atualizar quando o conteúdo da homepage mudar de verdade.
+  const webPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteConfig.url}/#webpage`,
+    url: siteConfig.url,
+    name: "IPTV Portugal 2026: Preços desde €15/mês e +25.000 Canais",
+    inLanguage: "pt-PT",
+    isPartOf: { "@type": "WebSite", url: siteConfig.url, name: siteConfig.brand },
+    about: { "@type": "Thing", name: "IPTV Portugal" },
+    datePublished: "2026-09-20",
+    dateModified: "2026-12-19",
+  };
+
   const product = productSchema(`${siteConfig.url}/planos`);
 
   const faqPage = {
@@ -39,6 +53,7 @@ export function StructuredData() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPage) }} />
     </>

@@ -7,7 +7,7 @@ export function ChannelsSection() {
       <div className="shell">
         <Reveal>
           <p className="eyebrow">CATÁLOGO</p>
-          <h2>Tudo o que já vês, e muito mais.</h2>
+          <h2>Canais portugueses no IPTV Portugal: tudo o que já vês, e muito mais.</h2>
         </Reveal>
         <div className="channel-grid">
           {channelCategories.map((cat, index) => (

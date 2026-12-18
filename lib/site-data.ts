@@ -401,8 +401,20 @@ export const comparisonRows = [
 
 export const faqs = [
   {
+    q: "Quanto custa a assinatura do IPTV Portugal?",
+    a: "A assinatura custa €15 no plano mensal, €32 no trimestral, €42 no semestral e €62 no anual, o que dá cerca de €5,17 por mês. Todos os planos incluem os mesmos canais, filmes e séries, sem fidelização. Para 2 ou 3 ecrãs ao mesmo tempo há preços próprios na página de planos.",
+  },
+  {
+    q: "Qual é a melhor IPTV em Portugal em 2026?",
+    a: "A melhor IPTV em Portugal é a que tem os canais portugueses em HD, se mantém estável em noites de futebol, deixa testar antes de pagar e dá suporte em português. Recomendamos comparar estes pontos com um teste no teu próprio ecrã, à hora em que costumas ver televisão, antes de escolher um plano longo.",
+  },
+  {
+    q: "Quais são os canais portugueses disponíveis no IPTV Portugal?",
+    a: "Tens mais de 60 canais portugueses: RTP1, RTP2, SIC, TVI, RTP3, SIC Notícias, CNN Portugal, CMTV, SIC Mulher, SIC Radical, RTP Memória e canais regionais, além de mais de 80 canais de desporto, como Sport TV, Eleven, DAZN, Benfica TV, Sporting TV e Porto Canal. A lista completa está na página Lista IPTV Portugal.",
+  },
+  {
     q: "O IPTV é legal em Portugal?",
-    a: "A tecnologia IPTV em si é legal — é apenas uma forma de entregar televisão pela internet. A legalidade de um serviço específico depende dos direitos de transmissão do fornecedor. Recomendamos sempre verificar os termos de utilização antes de subscrever qualquer serviço.",
+    a: "Sim, a tecnologia IPTV é legal em Portugal: é a mesma que a MEO, a NOS e a Vodafone usam nas suas boxes de televisão. Não existe uma lei portuguesa específica para IPTV; o que define se um serviço é legal são os direitos de transmissão dos canais que distribui, regulados pelo Código do Direito de Autor e dos Direitos Conexos. Antes de assinar, confirma os termos do fornecedor.",
   },
   {
     q: "Em que dispositivos funciona?",
@@ -2886,7 +2898,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "E a questão legal?" },
       { type: "p", text: "A tecnologia M3U é neutra — os próprios operadores usam formatos semelhantes. O problema está no conteúdo: uma lista que distribui Sport TV ou canais de cinema sem quaisquer direitos de transmissão é, por definição, distribuição não autorizada. O enquadramento português está explicado em [IPTV é legal em Portugal?](/blog/iptv-e-legal-em-portugal)." },
       { type: "h2", text: "Então, quando faz sentido usar uma lista M3U?" },
-      { type: "p", text: "Quando ela vem de quem responde por ela. Muitos fornecedores entregam o acesso em formato M3U, sobretudo para quem usa o VLC ou apps mais simples. A diferença não está no formato — é o mesmo ficheiro de texto — mas no facto de haver um servidor mantido, um contacto e uma política de reembolso por trás. Se ainda estás a decidir entre M3U e Xtream Codes, lê [M3U ou Xtream Codes?](/blog/m3u-vs-xtream-codes)." },
+      { type: "p", text: "Quando ela vem de quem responde por ela. Muitos fornecedores entregam o acesso em formato M3U, sobretudo para quem usa o VLC ou apps mais simples. A diferença não está no formato — é o mesmo ficheiro de texto — mas no facto de haver um servidor mantido, um contacto e uma política de reembolso por trás. Se ainda estás a decidir entre M3U e Xtream Codes, lê [M3U ou Xtream Codes?](/blog/m3u-vs-xtream-codes). A nossa [lista IPTV Portugal](/lista-iptv-portugal) chega nos dois formatos e podes testá-la grátis durante 3 horas." },
       { type: "h2", text: "Perguntas frequentes sobre listas IPTV M3U" },
       { type: "h3", text: "Como abro uma lista M3U?" },
       { type: "p", text: "Copia o link da lista e cola-o numa app de IPTV, na opção de adicionar playlist por URL. O VLC também abre listas M3U em \"Media > Abrir fluxo de rede\"." },

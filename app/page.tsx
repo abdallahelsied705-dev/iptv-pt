@@ -13,6 +13,7 @@ import { PricingSection } from "@/components/pricing-section";
 import { ComparisonSection } from "@/components/comparison-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { FaqSection } from "@/components/faq-section";
+import { HomeGuideSection } from "@/components/home-guide-section";
 import { BlogPreviewSection } from "@/components/blog-preview-section";
 import { CtaSection } from "@/components/cta-section";
 import { SiteFooter } from "@/components/site-footer";
@@ -43,6 +44,7 @@ export default function HomePage() {
         <HowItWorksSection />
         <ComparisonSection />
         <TestimonialsSection />
+        <HomeGuideSection />
         <FaqSection />
         <BlogPreviewSection />
         <CtaSection />

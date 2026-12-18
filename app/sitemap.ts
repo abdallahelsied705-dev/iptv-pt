@@ -6,7 +6,7 @@ import { getPublishedPosts } from "@/lib/site-data";
 export const dynamic = "force-dynamic";
 
 // Data real da última alteração das páginas fixas (atualizar quando forem editadas).
-const PAGES_UPDATED = new Date("2026-12-14");
+const PAGES_UPDATED = new Date("2026-12-18");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = getPublishedPosts()
@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteConfig.url, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 1 },
     { url: `${siteConfig.url}/planos`, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteConfig.url}/lista-iptv-portugal`, lastModified: new Date("2026-12-18"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/aplicacoes`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteConfig.url}/dispositivos`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteConfig.url}/sobre-nos`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.5 },

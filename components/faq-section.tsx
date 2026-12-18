@@ -6,7 +6,7 @@ export function FaqSection() {
     <section className="section shell" id="faq">
       <Reveal>
         <p className="eyebrow">PERGUNTAS FREQUENTES</p>
-        <h2>Tudo o que precisas de saber antes de assinar.</h2>
+        <h2>Perguntas frequentes sobre IPTV Portugal.</h2>
       </Reveal>
       <div className="faq-list">
         {faqs.map((item, index) => (
