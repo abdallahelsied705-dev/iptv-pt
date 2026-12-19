@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Evita o flash de cores: aplica o tema de Natal antes da primeira pintura. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if(${PROMO.enabled}&&Date.now()<${new Date(PROMO.endsAt).getTime()})document.documentElement.dataset.xmas="a"`,
+            __html: `if(${PROMO.enabled}&&Date.now()<${new Date(PROMO.endsAt).getTime()}){var d=document.documentElement;d.dataset.xmas="a";try{if(!sessionStorage.getItem("xmas-banner-closed"))d.style.setProperty("--promo-h","40px")}catch(e){}}`,
           }}
         />
       </head>
