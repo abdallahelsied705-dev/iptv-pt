@@ -45,7 +45,7 @@ function Lights() {
 }
 
 function Snow() {
-  const flakes = Array.from({ length: 44 }, (_, i) => ({
+  const flakes = Array.from({ length: 28 }, (_, i) => ({
     left: (i * 37) % 100,
     size: i % 6 === 0 ? 8 : 3 + ((i * 7) % 5),
     dur: 9 + ((i * 5) % 11),
@@ -60,7 +60,6 @@ function Snow() {
           className="xmas-flake"
           style={{
             opacity: i % 6 === 0 ? 0.35 : 0.9,
-            filter: i % 6 === 0 ? "blur(1.5px)" : undefined,
             left: `${f.left}%`,
             width: f.size,
             height: f.size,

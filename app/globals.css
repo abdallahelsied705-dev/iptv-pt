@@ -644,3 +644,18 @@ html[data-xmas="a"] .xo-section { display:block; padding:8px 0 24px; }
   .xo-free { padding:5px 16px; font-size:12px; letter-spacing:.06em; }
   .xo-popup .xo-orb-r { right:4%; top:52px; }
 }
+
+/* ===== Natal: animações só com transform/opacity (compostas pela GPU, sem layout nem repaint) ===== */
+.xmas-flake { top:-12px; will-change:transform; box-shadow:none; filter:none !important; animation-name:xmas-fall-gpu; }
+@keyframes xmas-fall-gpu { from { transform:translate3d(0,0,0); } to { transform:translate3d(var(--drift,0),105vh,0); } }
+@media (max-width:800px) { .xmas-flake:nth-child(2n) { display:none; } }
+.xmas-bulb { animation-name:xmas-twinkle-o; }
+.xmas-hero-bulb { animation-name:xmas-twinkle-o; }
+@keyframes xmas-twinkle-o { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+/* moldura das cartas: gradiente fixo em vez de conic animado com @property (repintava a cada frame) */
+.xmas-card::before { animation:none; background:linear-gradient(135deg,#dc2626,#fbbf24 50%,#16a34a); }
+/* fitas e etiqueta: sem brilho animado (background-position) nem pulso (box-shadow) */
+.xmas-ribbon { animation:none; }
+.xmas-hero-tag { animation:xmas-tag 4.5s ease-in-out infinite; }
+/* brilho do hero: estático em vez de box-shadow animado */
+html[data-xmas="a"] .hero-banner-img { animation:none; box-shadow:0 40px 90px rgba(16,29,52,.22), 0 0 44px rgba(220,38,38,.3); }
