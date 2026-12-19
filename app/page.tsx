@@ -10,6 +10,7 @@ import { FeaturesSection } from "@/components/features-section";
 import { ChannelsSection } from "@/components/channels-section";
 import { HowItWorksSection } from "@/components/how-it-works-section";
 import { PricingSection } from "@/components/pricing-section";
+import { ChristmasOffer } from "@/components/christmas-offer";
 import { ComparisonSection } from "@/components/comparison-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { FaqSection } from "@/components/faq-section";
@@ -35,6 +36,9 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <HeroSection />
+        <div className="xo-section shell" role="region" aria-label="Oferta de Natal">
+          <ChristmasOffer />
+        </div>
         <PricingSection showDetailsLink />
         <DeviceMarquee />
         <DevicesSection />

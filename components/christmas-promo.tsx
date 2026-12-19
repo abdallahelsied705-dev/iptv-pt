@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PROMO, usePromo } from "@/lib/promo";
+import { ChristmasOffer } from "@/components/christmas-offer";
 
 const NO_POPUP = ["/termos-e-condicoes", "/politica-de-privacidade", "/politica-de-reembolso", "/contacto"];
 const POPUP_KEY = "xmas-popup-closed";
@@ -169,20 +170,13 @@ export function ChristmasPromo() {
 
       {popup && (
         <div className="xmas-overlay" onClick={closePopup} role="dialog" aria-modal="true" aria-label="Oferta de Natal">
-          <div className="xmas-popup" onClick={(e) => e.stopPropagation()}>
+          <div className="xmas-popup-poster" onClick={(e) => e.stopPropagation()}>
             <button type="button" className="xmas-close xmas-popup-close" onClick={closePopup} aria-label="Fechar">✕</button>
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i} aria-hidden="true" className={`xmas-spark xmas-spark-${i}`} style={{ animationDelay: `${i * 0.5}s` }}>✦</span>
-            ))}
-            <div className="xmas-santa" aria-hidden="true">🎅</div>
-            <p className="xmas-pop-eyebrow">Oferta de Natal</p>
-            <h2>12 meses <span>+ 3 grátis</span></h2>
-            <p className="xmas-pop-sub">15 meses por <b>€71</b>: só €4,73 por mês.</p>
-            <div className="xmas-box">ou <b>6 meses + 1 grátis</b> por €49</div>
-            <p className="xmas-pop-end">Oferta até {PROMO.endsLabel} · Faltam: <span>{left}</span></p>
-            <Link href="/#planos" onClick={closePopup} className="xmas-cta">Aproveitar oferta →</Link>
-            <button type="button" className="xmas-no" onClick={closePopup}>Não, obrigado</button>
+            <ChristmasOffer variant="popup" onPick={closePopup} />
           </div>
+          <button type="button" className="xmas-no" onClick={closePopup} style={{ position: "absolute", bottom: 14, left: 0, right: 0, color: "#e5e7eb" }}>
+            Não, obrigado · Faltam {left}
+          </button>
         </div>
       )}
     </>
