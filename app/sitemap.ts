@@ -13,7 +13,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((p) => new Date(p.updated ?? p.date))
     .reduce((a, b) => (b > a ? b : a), PAGES_UPDATED);
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: siteConfig.url, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 1 },
+    {
+      url: siteConfig.url,
+      lastModified: PAGES_UPDATED,
+      changeFrequency: "weekly",
+      priority: 1,
+      // Sitemap de imagens: URLs fixos dos ficheiros (o <img> do Next usa /_next/image com id do deploy).
+      images: ["hero-banner.webp", "device-mockup.webp", "comparison-visual.webp"].map((f) => `${siteConfig.url}/images/${f}`),
+    },
     { url: `${siteConfig.url}/planos`, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.url}/lista-iptv-portugal`, lastModified: new Date("2026-12-18"), changeFrequency: "weekly", priority: 0.9 },
@@ -31,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.updated ?? post.date),
     changeFrequency: "monthly",
     priority: 0.6,
+    ...(post.cover ? { images: [post.cover.startsWith("http") ? post.cover : `${siteConfig.url}${post.cover}`] } : {}),
   }));
 
   return [...staticRoutes, ...blogRoutes];

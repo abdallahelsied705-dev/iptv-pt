@@ -33,6 +33,14 @@ export function StructuredData() {
     inLanguage: "pt-PT",
     isPartOf: { "@type": "WebSite", url: siteConfig.url, name: siteConfig.brand },
     about: { "@type": "Thing", name: "IPTV Portugal" },
+    // Imagem principal com URL fixo (o <img> do Next muda de URL a cada deploy).
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/images/hero-banner.webp`,
+      width: 1600,
+      height: 1400,
+      caption: "Smart TV a exibir canais desportivos e de entretenimento em direto via IPTV",
+    },
     datePublished: "2026-09-20",
     dateModified: "2026-12-19",
   };
