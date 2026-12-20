@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { StaticPicture } from "@/components/static-picture";
 import { deviceLogos } from "@/lib/site-data";
 import { Reveal } from "@/components/reveal";
 import { Icon } from "@/components/icon";
@@ -25,9 +25,9 @@ export function DevicesSection() {
           </p>
         </Reveal>
         <Reveal delay={100}>
-          <Image
-            src="/images/device-mockup.webp"
-            alt="Aplicação IPTV a funcionar em Smart TV, telemóvel e Firestick"
+          <StaticPicture
+            name="iptv-portugal-dispositivos"
+            alt="IPTV Portugal a funcionar em Smart TV, telemóvel e Firestick com a mesma subscrição"
             width={1200}
             height={1200}
             className="device-mockup-img"

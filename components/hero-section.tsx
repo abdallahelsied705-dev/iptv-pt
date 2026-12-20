@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { StaticPicture } from "@/components/static-picture";
 import { HeroXmas } from "@/components/hero-xmas";
 
 export function HeroSection() {
@@ -22,15 +22,15 @@ export function HeroSection() {
           </ul>
         </div>
 
-        <div className="visual" aria-label="Ilustração de streaming IPTV em vários dispositivos">
-          <Image
-            src="/images/hero-banner.webp"
-            alt="Smart TV a exibir canais desportivos e de entretenimento em direto via IPTV"
-            width={1600}
-            height={1400}
+        <div className="visual" aria-label="IPTV Portugal em streaming em vários dispositivos">
+          <StaticPicture
+            name="iptv-portugal-smart-tv"
+            alt="IPTV Portugal numa Smart TV: futebol, Fórmula 1 e outros canais desportivos em direto"
+            width={1200}
+            height={1050}
             priority
             className="hero-banner-img"
-            sizes="(max-width: 800px) 100vw, 50vw"
+            sizes="(max-width: 800px) 100vw, 520px"
           />
           <HeroXmas />
           <div className="device-card card-one">📺 Smart TV</div>

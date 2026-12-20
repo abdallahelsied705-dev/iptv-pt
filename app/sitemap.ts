@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
       // Sitemap de imagens: URLs fixos dos ficheiros (o <img> do Next usa /_next/image com id do deploy).
-      images: ["hero-banner.webp", "device-mockup.webp", "comparison-visual.webp"].map((f) => `${siteConfig.url}/images/${f}`),
+      images: ["iptv-portugal-smart-tv-1200.webp", "iptv-portugal-dispositivos-1200.webp", "iptv-portugal-vs-cabo-1200.webp"].map((f) => `${siteConfig.url}/images/${f}`),
     },
     { url: `${siteConfig.url}/planos`, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },

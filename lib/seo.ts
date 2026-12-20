@@ -8,7 +8,7 @@ export const defaultOgImage: OgImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "IPTV PT Portugal — futebol em direto, cinema a pedido e planos desde 15€/mês",
+  alt: "IPTV Portugal (IPTV PT) — futebol em direto, cinema a pedido e planos desde 15€/mês",
 };
 
 /**

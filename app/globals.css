@@ -637,7 +637,7 @@ html[data-xmas="a"] .xo-section { display:block; padding:8px 0 24px; }
 @media (prefers-reduced-motion:reduce) { .xo-orb { animation:none !important; } }
 
 /* Hero: a camada de Natal fica por cima da imagem (mesma célula da grelha), não por baixo */
-.visual > .hero-banner-img { grid-area:1/1; }
+.visual .hero-banner-img { grid-area:1/1; }
 .xo-free, .xo-go, .xo-months, .xo-bonus { white-space:nowrap; }
 .xo-popup .xo-orb-r { right:16%; top:22px; }
 @media (max-width:800px) {

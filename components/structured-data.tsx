@@ -36,10 +36,10 @@ export function StructuredData() {
     // Imagem principal com URL fixo (o <img> do Next muda de URL a cada deploy).
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${siteConfig.url}/images/hero-banner.webp`,
-      width: 1600,
-      height: 1400,
-      caption: "Smart TV a exibir canais desportivos e de entretenimento em direto via IPTV",
+      url: `${siteConfig.url}/images/iptv-portugal-smart-tv-1200.webp`,
+      width: 1200,
+      height: 1050,
+      caption: "IPTV Portugal numa Smart TV: futebol, Fórmula 1 e outros canais desportivos em direto",
     },
     datePublished: "2026-09-20",
     dateModified: "2026-12-19",

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { StaticPicture } from "@/components/static-picture";
 import { comparisonRows } from "@/lib/site-data";
 import { Reveal } from "@/components/reveal";
 
@@ -12,13 +12,13 @@ export function ComparisonSection() {
         </Reveal>
         <div className="compare-split">
           <Reveal delay={60} className="compare-visual">
-            <Image
-              src="/images/comparison-visual.webp"
-              alt="Comparação entre fios de cabo tradicionais desorganizados e um sinal Wi-Fi limpo, representando IPTV"
+            <StaticPicture
+              name="iptv-portugal-vs-cabo"
+              alt="IPTV Portugal vs. TV por cabo: fios desorganizados da operadora contra um sinal Wi-Fi limpo"
               width={1200}
               height={1000}
               className="compare-visual-img"
-              sizes="(max-width: 800px) 100vw, 38vw"
+              sizes="(max-width: 900px) 100vw, 38vw"
             />
           </Reveal>
           <Reveal delay={100} className="compare-table-col">

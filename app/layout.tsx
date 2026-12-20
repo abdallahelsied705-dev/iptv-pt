@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.brand,
     title: "IPTV PT | Futebol em direto, filmes e séries",
     description: "Mais de 25.000 canais, futebol em direto, filmes e séries em 4K. Planos desde 15€/mês, sem fidelização e com apoio em português.",
-    images: [{ url: "/og/share", width: 1200, height: 630, type: "image/png", alt: "IPTV PT Portugal — futebol em direto, cinema a pedido e planos desde 15€/mês" }],
+    images: [{ url: "/og/share", width: 1200, height: 630, type: "image/png", alt: "IPTV Portugal (IPTV PT) — futebol em direto, cinema a pedido e planos desde 15€/mês" }],
   },
   twitter: {
     card: "summary_large_image",
