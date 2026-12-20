@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
+import { PROMO } from "@/lib/promo-config";
 import { SiteHeader } from "@/components/site-header";
 import { HeroSection } from "@/components/hero-section";
 import { DeviceMarquee } from "@/components/device-marquee";
@@ -24,10 +25,19 @@ import { StructuredData } from "@/components/structured-data";
 // de blog da homepage automaticamente, sem novo deploy.
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  ...pageMetadata({ title: siteConfig.title, description: siteConfig.description, path: "/" }),
-  title: { absolute: siteConfig.title },
-};
+// Natal: só a meta description muda, e volta sozinha ao texto normal depois de PROMO.endsAt
+// (a página revalida a cada hora). Título, H1 e schema ficam iguais.
+const XMAS_DESCRIPTION =
+  "Oferta de Natal: até 3 meses grátis. IPTV Portugal com +25.000 canais, futebol em direto e 4K desde €15/mês, sem fidelização e suporte 24/7.";
+
+export function generateMetadata(): Metadata {
+  const xmas = PROMO.enabled && Date.now() < Date.parse(PROMO.endsAt);
+  const description = xmas ? XMAS_DESCRIPTION : siteConfig.description;
+  return {
+    ...pageMetadata({ title: siteConfig.title, description, path: "/" }),
+    title: { absolute: siteConfig.title },
+  };
+}
 
 export default function HomePage() {
   return (
