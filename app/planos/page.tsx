@@ -10,7 +10,7 @@ import { FaqSection } from "@/components/faq-section";
 import { PricingStructuredData } from "@/components/pricing-structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "IPTV Portugal Preços: Planos desde €15/mês",
+  title: "IPTV Portugal Preços 2026: Planos desde €15/mês",
   description:
     "Preços IPTV Portugal para 1, 2 ou 3 ecrãs: mensal desde 15€, trimestral, semestral e anual a 62€. Sem fidelização, com desporto e VOD. Escolhe já.",
   path: "/planos",

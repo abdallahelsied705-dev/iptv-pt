@@ -458,6 +458,8 @@ export type ContentBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Só para a tag <title> (máx. 50 caracteres + " | IPTV PT"). O H1 e o schema continuam a usar title. */
+  seoTitle?: string;
   excerpt: string;
   date: string;
   /** Data da última revisão real do conteúdo (AAAA-MM-DD). Vai para dateModified e para o sitemap. */
@@ -604,6 +606,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "como-instalar-iptv-smart-tv",
     title: "Como Instalar IPTV na Smart TV Samsung e LG em 5 Passos",
+    seoTitle: "Instalar IPTV na Smart TV Samsung e LG em 5 Passos",
     excerpt: "Instala IPTV na Smart TV Samsung ou LG em 5 passos: escolher a app, ativar com o código da TV, carregar a lista e ver o primeiro canal em minutos.",
     date: "2026-09-05",
     updated: "2026-12-13",
@@ -660,6 +663,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "iptv-firestick-portugal",
     title: "IPTV no Firestick: Guia Completo de Instalação",
+    seoTitle: "IPTV no Firestick: Instalar em 15 Minutos (2026)",
     excerpt: "Instala IPTV no Firestick em 5 passos: ativa as apps desconhecidas, usa o Downloader, configura a app e resolve os erros mais comuns em 15 minutos.",
     date: "2026-09-18",
     updated: "2026-12-13",
@@ -1163,6 +1167,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "instalar-iptv-android-tv-box",
     title: "Como Instalar IPTV numa Android TV Box: Guia Passo a Passo",
+    seoTitle: "Instalar IPTV na Android TV Box em 4 Passos",
     excerpt: "Instala IPTV numa Android TV Box em 4 passos: confirma a internet, instala a app, configura Xtream Codes ou M3U e organiza o EPG e os favoritos.",
     date: "2026-09-25T09:00:00Z",
     updated: "2026-12-13",
@@ -1438,6 +1443,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "epg-guia-programacao-iptv",
     title: "EPG no IPTV: O Que É e Como Usar o Guia de Programação",
+    seoTitle: "EPG IPTV: O Que É e Como Corrigir um EPG Vazio",
     excerpt: "O que é o EPG no IPTV? Vê como funciona o guia de programação, como corrigir um EPG vazio ou com a hora errada e como o usar no dia a dia.",
     date: "2026-09-30T09:00:00Z",
     updated: "2026-12-13",
@@ -1953,6 +1959,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "catch-up-tv-iptv-explicado",
     title: "O Que é Catch-up TV e Como Usar no Teu Serviço IPTV",
+    seoTitle: "Catch-up TV IPTV: O Que É e Como Rever Programas",
     excerpt: "O que é catch-up TV no IPTV? Vê como rever programas que já passaram a partir do EPG, sem gravar nada, e que limitações deves conhecer.",
     date: "2026-10-09T09:00:00Z",
     updated: "2026-12-14",
@@ -2121,6 +2128,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "liga-portugal-iptv-2026",
     title: "Liga Portugal 2026/27 na IPTV: Como Não Perder Nenhum Jogo",
+    seoTitle: "Liga Portugal 2026/27 por IPTV: Ver Todos os Jogos",
     excerpt: "Como ver a Liga Portugal 2026/27 por IPTV sem perder jogos: que canais dão cada jornada e como confirmar que a tua lista os inclui antes de pagar.",
     date: "2026-10-12T09:00:00Z",
     updated: "2026-12-13",
@@ -2172,6 +2180,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "android-vs-ios-iptv-apps",
     title: "IPTV no Android vs. iOS: Diferenças Que Precisas de Saber",
+    seoTitle: "IPTV Android vs iOS: Qual É Melhor em 2026?",
     excerpt: "IPTV no Android ou no iOS? Compara apps disponíveis, instalação, reprodução em segundo plano, Chromecast e AirPlay antes de escolheres.",
     date: "2026-10-13T09:00:00Z",
     updated: "2026-12-13",
@@ -2606,6 +2615,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "melhores-apps-iptv-smart-tv-2026",
     title: "Melhores Apps IPTV para Smart TV Samsung e LG em 2026",
+    seoTitle: "Melhores Apps IPTV para Samsung e LG em 2026",
     excerpt: "A melhor app IPTV para Smart TV Samsung e LG em 2026: IBO Player, Smart IPTV e alternativas, como se ativam e o que fazer se não aparecem na loja.",
     date: "2026-10-21T09:00:00Z",
     updated: "2026-12-13",

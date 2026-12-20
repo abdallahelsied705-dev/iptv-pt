@@ -20,7 +20,7 @@ export async function generateMetadata(
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post || !isPublished(post)) return {};
   return pageMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     image: post.cover ? { url: post.cover, width: 1200, height: 675, alt: post.title } : undefined,

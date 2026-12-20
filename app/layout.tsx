@@ -17,7 +17,7 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
+  title: { default: siteConfig.title, template: `%s | ${siteConfig.brand}` },
   description: siteConfig.description,
   openGraph: {
     type: "website",
