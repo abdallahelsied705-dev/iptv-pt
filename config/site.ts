@@ -5,12 +5,14 @@ export const siteConfig = {
   brandAlt: "IPTV Portugal",
   /** Perfis oficiais da marca: schema Organization.sameAs, rodapé e llms.txt. */
   social: [
-    { label: "Facebook", url: "https://www.facebook.com/iptvpt.pt" },
+    { label: "Facebook", url: "https://www.facebook.com/iptvpt" },
     { label: "YouTube", url: "https://www.youtube.com/@iptv-pt" },
     { label: "TikTok", url: "https://www.tiktok.com/@iptv.pt" },
     { label: "Pinterest", url: "https://www.pinterest.com/iptvptportugal/" },
     { label: "X", url: "https://x.com/IPTVPT" },
     { label: "Medium", url: "https://medium.com/@iptv-pt" },
+    { label: "Quora", url: "https://pt.quora.com/profile/IPTV-PT" },
+    { label: "Linktree", url: "https://linktr.ee/iptv.pt" },
   ],
   domain: "iptv-pt.pt",
   url: "https://iptv-pt.pt",
