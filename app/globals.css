@@ -673,3 +673,32 @@ html[data-xmas="a"] .hero-banner-img { animation:none; box-shadow:0 40px 90px rg
 @keyframes xmas-mini-in { from { opacity:0; transform:translate3d(0,16px,0); } to { opacity:1; transform:none; } }
 @media (max-width:640px) { .xmas-mini { left:10px; right:10px; bottom:90px; max-width:none; } }
 @media (prefers-reduced-motion:reduce) { .xmas-mini { animation:none; } }
+
+/* Índice do artigo e caixa "Lê também" (mais páginas por visita). */
+.article-body h2[id] { scroll-margin-top:calc(96px + var(--promo-h,0px)); }
+.article-toc { display:block; margin:8px 0 28px; padding:18px 22px; border-radius:14px; background:#f6f8fc; border:1px solid var(--line); }
+.article-toc strong { display:block; margin-bottom:8px; font-size:14px; letter-spacing:.02em; text-transform:uppercase; color:var(--muted,#60708a); }
+.article-toc ol { margin:0; padding:0; list-style:none; display:grid; gap:8px; }
+.article-toc li { position:relative; padding-left:18px; }
+.article-toc li::before { content:"›"; position:absolute; left:2px; top:-1px; color:#15803d; font-weight:800; }
+.article-toc a { color:var(--ink); font-weight:600; font-size:15px; line-height:1.4; text-decoration:none; }
+.article-toc a:hover { color:var(--blue); text-decoration:underline; }
+.article-also { display:flex; flex-direction:column; gap:4px; margin:8px 0 28px; padding:14px 18px; border-left:4px solid #15803d; border-radius:0 12px 12px 0; background:#f2fbf6; }
+.article-also > span { font-size:13px; font-weight:800; color:#15803d; text-transform:uppercase; letter-spacing:.03em; }
+.article-also a { color:var(--ink); font-weight:800; font-size:16px; text-decoration:none; }
+.article-also a:hover { color:var(--blue); text-decoration:underline; }
+
+/* Página de artigo: uma coluna de leitura centrada (texto, capa, caixas e relacionados com a mesma largura),
+   em vez de texto encostado à esquerda com a capa a ocupar 1180px. */
+.shell.article { width:min(780px,calc(100% - 40px)); }
+.section.article { padding-top:clamp(28px,5vw,56px); }
+.article .article-body, .article .article-answer, .article .page-title { max-width:none; }
+
+/* Cabeçalho em tablets (801-1100px): os 7 links não cabem e o logótipo/"Ver planos" partiam-se.
+   Nessas larguras usa o menu do telemóvel. */
+.brand > span { white-space:nowrap; }
+.nav-cta { white-space:nowrap; }
+@media (max-width:1100px) {
+  .nav > nav > a:not(.nav-cta) { display:none; }
+  .mobile-nav { display:block; }
+}

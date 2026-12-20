@@ -42,10 +42,22 @@ function renderWithLinks(text: string): ReactNode[] {
   return parts;
 }
 
+/** Id estável para a âncora de um h2 (índice do artigo): sem links markdown, sem acentos. */
+export function headingId(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
 export function ArticleBlock({ block }: { block: ContentBlock }) {
   switch (block.type) {
     case "h2":
-      return <h2>{renderWithLinks(block.text)}</h2>;
+      return <h2 id={headingId(block.text)}>{renderWithLinks(block.text)}</h2>;
     case "h3":
       return <h3>{renderWithLinks(block.text)}</h3>;
     case "ul":

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BlogCover } from "@/components/blog-cover";
-import { ArticleBlock } from "@/components/article-paragraph";
+import { ArticleBlock, headingId } from "@/components/article-paragraph";
 import { blogPosts, isPublished, getPublishedPosts } from "@/lib/site-data";
 import { siteConfig } from "@/config/site";
 
@@ -37,7 +38,11 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const others = getPublishedPosts().filter((p) => p.slug !== post.slug);
   const sameCategory = others.filter((p) => p.category === post.category);
   const rest = others.filter((p) => p.category !== post.category);
-  const related = [...sameCategory, ...rest].slice(0, 2);
+  const ranked = [...sameCategory, ...rest];
+  const related = ranked.slice(0, 2);
+  // "Lê também": mais um artigo próximo, que não esteja já no fim nem ligado no próprio texto.
+  const contentText = JSON.stringify(post.content);
+  const alsoRead = ranked.slice(2).find((p) => !contentText.includes(`/blog/${p.slug}`));
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -96,6 +101,17 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const firstHalf = post.content.slice(0, splitIndex);
   const secondHalf = post.content.slice(splitIndex);
 
+  // Índice: os h2 do artigo, com âncoras (só quando há 3 ou mais secções).
+  const toc = post.content.flatMap((b) => (b.type === "h2" ? [{ id: headingId(b.text), text: plainText(b.text) }] : []));
+
+  // "Lê também" a ~3/4 do artigo: antes do h2 da segunda metade mais perto do meio dela
+  // (nunca separa um título do seu parágrafo). Sem h2 lá, vai para o fim do texto.
+  const h2s = secondHalf.flatMap((b, i) => (b.type === "h2" && i > 0 ? [i] : []));
+  const target = secondHalf.length / 2;
+  const alsoIndex = h2s.length > 0
+    ? h2s.reduce((a, c) => (Math.abs(c - target) < Math.abs(a - target) ? c : a))
+    : secondHalf.length;
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
@@ -131,6 +147,19 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
           )}
           <BlogCover post={post} variant="article" priority />
 
+          {toc.length >= 3 && (
+            <nav className="article-toc" aria-label="Índice do artigo">
+              <strong>Neste artigo</strong>
+              <ol>
+                {toc.map((t) => (
+                  <li key={t.id}>
+                    <a href={`#${t.id}`}>{t.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           <div className="article-body">
             {firstHalf.map((block, i) => (
               <ArticleBlock key={i} block={block} />
@@ -146,8 +175,22 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
 
           <div className="article-body">
             {secondHalf.map((block, i) => (
-              <ArticleBlock key={i} block={block} />
+              <Fragment key={i}>
+                {i === alsoIndex && alsoRead && (
+                  <aside className="article-also" aria-label="Lê também">
+                    <span>📖 Lê também</span>
+                    <Link href={`/blog/${alsoRead.slug}`}>{alsoRead.title} <span aria-hidden="true">→</span></Link>
+                  </aside>
+                )}
+                <ArticleBlock block={block} />
+              </Fragment>
             ))}
+            {alsoIndex === secondHalf.length && alsoRead && (
+              <aside className="article-also" aria-label="Lê também">
+                <span>📖 Lê também</span>
+                <Link href={`/blog/${alsoRead.slug}`}>{alsoRead.title} <span aria-hidden="true">→</span></Link>
+              </aside>
+            )}
           </div>
 
           <div className="article-cta">
