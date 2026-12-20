@@ -39,7 +39,12 @@ export const metadata: Metadata = {
     description: "Mais de 25.000 canais, filmes e séries em 4K, desde 15€/mês.",
     images: ["/og/share"],
   },
-  icons: { icon: "/images/logo-icon.png", shortcut: "/favicon.ico", apple: "/images/logo-icon.png" },
+  // Ícones pequenos (o logo-icon.png original tem 1254px/187KB e era descarregado em todas as páginas).
+  icons: {
+    // /favicon.ico (16/32/48) vem de app/favicon.ico automaticamente.
+    icon: [{ url: "/icon-192.png", type: "image/png", sizes: "192x192" }],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
 };
 
 export const viewport: Viewport = {

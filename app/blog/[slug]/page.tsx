@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BlogCover } from "@/components/blog-cover";
+import { coverAlt } from "@/lib/cover-alts";
 import { ArticleBlock, headingId } from "@/components/article-paragraph";
 import { blogPosts, isPublished, getPublishedPosts } from "@/lib/site-data";
 import { siteConfig } from "@/config/site";
@@ -24,7 +25,7 @@ export async function generateMetadata(
     title: post.seoTitle ?? post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
-    image: post.cover ? { url: post.cover, width: 1200, height: 675, alt: post.title } : undefined,
+    image: post.cover ? { url: post.cover, width: 1200, height: 675, alt: coverAlt(post.cover, post.title) } : undefined,
     article: { publishedTime: post.date, modifiedTime: post.updated ?? post.date },
   });
 }
@@ -51,7 +52,17 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
     description: post.excerpt,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    ...(post.cover ? { image: `${siteConfig.url}${post.cover}` } : {}),
+    ...(post.cover
+      ? {
+          image: {
+            "@type": "ImageObject",
+            url: post.cover.startsWith("http") ? post.cover : `${siteConfig.url}${post.cover}`,
+            width: 1200,
+            height: 675,
+            caption: coverAlt(post.cover, post.title),
+          },
+        }
+      : {}),
     inLanguage: "pt-PT",
     author: { "@type": "Organization", name: siteConfig.brand, url: siteConfig.url },
     publisher: {
