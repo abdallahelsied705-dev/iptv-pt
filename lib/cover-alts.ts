@@ -28,6 +28,8 @@ export const coverAlts: Record<string, string> = {
   "/images/iptv-portugueses-no-estrangeiro.webp": capa("IPTV para Portugueses no Estrangeiro"),
   "/images/instalar-iptv-android-tv-box.webp": capa("Como Instalar IPTV numa Android TV Box"),
   "/images/iptv-vs-meo-nos-vodafone.webp": capa("IPTV vs. MEO, NOS e Vodafone TV"),
+  "/images/quanto-custa-ver-futebol-portugal-estudo.webp":
+    "Gráfico de barras do estudo de preços de dezembro de 2026: custo anual de ver futebol e TV em Portugal, de 311,88 € só com a Liga Portugal a 1.265,28 € com todo o futebol e três plataformas de streaming",
   "/images/m3u-vs-xtream-codes.webp": capa("M3U ou Xtream Codes? A Diferença Explicada"),
   "/images/champions-league-iptv-2026.webp": capa("Ver a Champions League 2026/27 em IPTV"),
   "/images/instalar-iptv-iphone-ipad.webp": capa("Como Configurar IPTV no iPhone e iPad"),
