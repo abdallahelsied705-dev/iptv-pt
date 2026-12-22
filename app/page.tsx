@@ -28,7 +28,7 @@ export const revalidate = 3600;
 // Natal: só a meta description muda, e volta sozinha ao texto normal depois de PROMO.endsAt
 // (a página revalida a cada hora). Título, H1 e schema ficam iguais.
 const XMAS_DESCRIPTION =
-  "Oferta de Natal: até 3 meses grátis. IPTV Portugal com +25.000 canais, futebol em direto e 4K desde €15/mês, sem fidelização e suporte 24/7.";
+  "IPTV Portugal com +25.000 canais, futebol em direto e 4K desde €15/mês, sem fidelização. Oferta de Natal: até 3 meses grátis. Suporte 24/7.";
 
 export function generateMetadata(): Metadata {
   const xmas = PROMO.enabled && Date.now() < Date.parse(PROMO.endsAt);
