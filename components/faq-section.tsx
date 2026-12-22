@@ -1,15 +1,20 @@
 import { faqs } from "@/lib/site-data";
 import { Reveal } from "@/components/reveal";
 
-export function FaqSection() {
+type FaqItem = { q: string; a: string };
+
+export function FaqSection({
+  items = faqs,
+  heading = "Perguntas frequentes sobre IPTV Portugal.",
+}: { items?: readonly FaqItem[]; heading?: string } = {}) {
   return (
     <section className="section shell" id="faq">
       <Reveal>
         <p className="eyebrow">PERGUNTAS FREQUENTES</p>
-        <h2>Perguntas frequentes sobre IPTV Portugal.</h2>
+        <h2>{heading}</h2>
       </Reveal>
       <div className="faq-list">
-        {faqs.map((item, index) => (
+        {items.map((item, index) => (
           <Reveal key={item.q} delay={index * 50}>
             <details className="faq-item">
               <summary>{item.q}</summary>

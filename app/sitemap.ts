@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${siteConfig.url}/planos`, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteConfig.url}/iptv-futebol-portugal`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/lista-iptv-portugal`, lastModified: new Date("2026-12-18"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/aplicacoes`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteConfig.url}/dispositivos`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
