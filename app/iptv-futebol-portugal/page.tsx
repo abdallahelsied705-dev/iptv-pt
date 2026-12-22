@@ -19,12 +19,16 @@ const URL = `${siteConfig.url}${PATH}`;
 const TITLE = "IPTV Futebol Portugal: Liga, Champions e Catch-Up desde €15";
 const DESCRIPTION =
   "IPTV futebol em Portugal: Liga Portugal, Champions e ligas europeias em direto e em Catch-Up, Full HD/4K, sem fidelização. Planos desde €15/mês.";
-// Imagem do hero (trocar quando houver imagem própria da página de futebol).
-const HERO_IMAGE = "iptv-portugal-smart-tv";
-const HERO_ALT = "IPTV futebol Portugal numa Smart TV: jogo da Liga Portugal em direto em Full HD";
+const HERO_IMAGE = "iptv-futebol-portugal";
+const HERO_ALT = "IPTV futebol Portugal: jogo de futebol em direto numa Smart TV na sala e, ao mesmo tempo, no telemóvel";
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH }),
+  ...pageMetadata({
+    title: TITLE,
+    description: DESCRIPTION,
+    path: PATH,
+    image: { url: `/images/${HERO_IMAGE}-1200.webp`, width: 1200, height: 1050, alt: HERO_ALT, type: "image/webp" },
+  }),
   title: { absolute: TITLE },
 };
 
@@ -121,7 +125,7 @@ export default function IptvFutebolPortugalPage() {
             </>
           }
           primaryCta={{ href: "#planos", label: "Ver planos" }}
-          secondaryCta={{ href: "#guia", label: "Onde passa cada jogo" }}
+          secondaryCta={{ href: "#guia", label: "Ver competições" }}
           trust={["Liga e Champions", "Catch-Up de jogos", "Sem fidelização"]}
           image={HERO_IMAGE}
           imageAlt={HERO_ALT}
