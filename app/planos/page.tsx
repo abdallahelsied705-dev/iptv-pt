@@ -9,6 +9,9 @@ import { ComparisonSection } from "@/components/comparison-section";
 import { FaqSection } from "@/components/faq-section";
 import { PricingStructuredData } from "@/components/pricing-structured-data";
 
+// Revalida a cada hora: a FAQ geral mostra o ano corrente (muda sozinha a 1 de janeiro).
+export const revalidate = 3600;
+
 export const metadata: Metadata = pageMetadata({
   title: "IPTV Portugal Preços 2026: Planos desde €15/mês",
   description:

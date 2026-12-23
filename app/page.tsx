@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
+import { homeTitle } from "@/lib/year";
 import { PROMO } from "@/lib/promo-config";
 import { SiteHeader } from "@/components/site-header";
 import { HeroSection } from "@/components/hero-section";
@@ -34,8 +35,8 @@ export function generateMetadata(): Metadata {
   const xmas = PROMO.enabled && Date.now() < Date.parse(PROMO.endsAt);
   const description = xmas ? XMAS_DESCRIPTION : siteConfig.description;
   return {
-    ...pageMetadata({ title: siteConfig.title, description, path: "/" }),
-    title: { absolute: siteConfig.title },
+    ...pageMetadata({ title: homeTitle(), description, path: "/" }),
+    title: { absolute: homeTitle() },
   };
 }
 

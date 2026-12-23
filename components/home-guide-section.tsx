@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { whatsappUrl } from "@/lib/site-data";
+import { currentYear } from "@/lib/year";
 
 /**
  * Guia rápido na homepage: responde às pesquisas à volta de "iptv portugal"
@@ -7,9 +8,10 @@ import { whatsappUrl } from "@/lib/site-data";
  * e às perguntas que o Google mostra em "Outras perguntas".
  */
 export function HomeGuideSection() {
+  const year = currentYear();
   return (
     <section className="section shell" id="guia">
-      <p className="eyebrow">GUIA RÁPIDO 2026</p>
+      <p className="eyebrow">GUIA RÁPIDO {year}</p>
       <aside className="article-answer" aria-label="Resposta rápida">
         <strong>Resposta rápida</strong>
         <p>
@@ -55,7 +57,7 @@ export function HomeGuideSection() {
           <Link href="/blog/sport-tv-eleven-benfica-tv-iptv">Sport TV, Eleven e Benfica TV no IPTV</Link>.
         </p>
 
-        <h2>Quanto custa o IPTV Portugal em 2026?</h2>
+        <h2>Quanto custa o IPTV Portugal em {year}?</h2>
         <p>
           A assinatura custa €15 por mês no plano mensal e fica mais barata quanto
           maior for a duração: €32 por 3 meses, €42 por 6 meses e €62 por ano, o que dá cerca de
@@ -95,7 +97,7 @@ export function HomeGuideSection() {
 
         <h2>Qual é o melhor IPTV em Portugal? 5 critérios para comparar</h2>
         <p>
-          O melhor IPTV em Portugal em 2026 é o que junta canais portugueses em HD, estabilidade nas
+          O melhor IPTV em Portugal em {year} é o que junta canais portugueses em HD, estabilidade nas
           noites de futebol, teste antes de pagar e suporte em português, não o que promete mais
           canais. Antes de escolher, compara estes cinco pontos:
         </p>
@@ -108,7 +110,7 @@ export function HomeGuideSection() {
         </ul>
         <p>
           Fizemos uma comparação completa em{" "}
-          <Link href="/melhor-iptv-portugal">melhor IPTV Portugal 2026</Link>.
+          <Link href="/melhor-iptv-portugal">melhor IPTV Portugal {year}</Link>.
         </p>
 
         <h2>Lista IPTV Portugal em M3U ou Xtream Codes</h2>

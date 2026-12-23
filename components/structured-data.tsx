@@ -1,6 +1,7 @@
 import { productSchema } from "@/components/pricing-structured-data";
 import { contactInfo, faqs } from "@/lib/site-data";
 import { siteConfig } from "@/config/site";
+import { currentYear, homeTitle, withYear } from "@/lib/year";
 
 export function StructuredData() {
   const website = {
@@ -29,7 +30,7 @@ export function StructuredData() {
     "@type": "WebPage",
     "@id": `${siteConfig.url}/#webpage`,
     url: siteConfig.url,
-    name: "IPTV Portugal 2026: Preços desde €15/mês e +25.000 Canais",
+    name: homeTitle(),
     inLanguage: "pt-PT",
     isPartOf: { "@type": "WebSite", url: siteConfig.url, name: siteConfig.brand },
     about: { "@type": "Thing", name: "IPTV Portugal" },
@@ -42,7 +43,8 @@ export function StructuredData() {
       caption: "IPTV Portugal numa Smart TV: futebol, Fórmula 1 e outros canais desportivos em direto",
     },
     datePublished: "2026-09-20",
-    dateModified: "2026-12-19",
+    // A 1 de janeiro o título e o guia passam a ter o ano novo: conta como modificação.
+    dateModified: currentYear() >= 2027 ? `${currentYear()}-01-01` : "2026-12-19",
   };
 
   const product = productSchema(`${siteConfig.url}/planos`);
@@ -52,8 +54,8 @@ export function StructuredData() {
     "@type": "FAQPage",
     mainEntity: faqs.map((item) => ({
       "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
+      name: withYear(item.q),
+      acceptedAnswer: { "@type": "Answer", text: withYear(item.a) },
     })),
   };
 
