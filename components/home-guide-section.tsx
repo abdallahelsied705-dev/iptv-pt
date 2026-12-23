@@ -108,7 +108,7 @@ export function HomeGuideSection() {
         </ul>
         <p>
           Fizemos uma comparação completa em{" "}
-          <Link href="/blog/melhor-iptv-portugal-2026">melhor IPTV Portugal 2026</Link>.
+          <Link href="/melhor-iptv-portugal">melhor IPTV Portugal 2026</Link>.
         </p>
 
         <h2>Lista IPTV Portugal em M3U ou Xtream Codes</h2>

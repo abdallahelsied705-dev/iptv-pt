@@ -3,9 +3,10 @@ import { blogPosts, getPublishedPosts, isPublished } from "@/lib/site-data";
 import { Reveal } from "@/components/reveal";
 import { BlogCover } from "@/components/blog-cover";
 
-const essentialGuides: { slug: string; label: string }[] = [
+// `href` = página fora do blog (sem artigo correspondente).
+const essentialGuides: { slug: string; label: string; href?: string }[] = [
   { slug: "quanto-custa-iptv-portugal-2026", label: "Quanto custa o IPTV em Portugal" },
-  { slug: "melhor-iptv-portugal-2026", label: "Como escolher o melhor IPTV em Portugal" },
+  { slug: "melhor-iptv-portugal", label: "Como escolher o melhor IPTV em Portugal", href: "/melhor-iptv-portugal" },
   { slug: "como-instalar-iptv-smart-tv", label: "Instalar IPTV na Smart TV Samsung e LG" },
   { slug: "melhores-apps-iptv-smart-tv-2026", label: "Melhores apps IPTV para Smart TV" },
   { slug: "iptv-firestick-portugal", label: "IPTV no Firestick passo a passo" },
@@ -18,6 +19,7 @@ const essentialGuides: { slug: string; label: string }[] = [
 
 export function BlogPreviewSection() {
   const guides = essentialGuides.filter((g) => {
+    if (g.href) return true;
     const post = blogPosts.find((p) => p.slug === g.slug);
     return post && isPublished(post);
   });
@@ -53,7 +55,7 @@ export function BlogPreviewSection() {
             <ul>
               {guides.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/blog/${g.slug}`}>{g.label}</Link>
+                  <Link href={g.href ?? `/blog/${g.slug}`}>{g.label}</Link>
                 </li>
               ))}
             </ul>

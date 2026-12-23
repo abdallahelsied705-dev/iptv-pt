@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      // Artigo substituído pela página /melhor-iptv-portugal (301/308 permanente).
+      { source: "/blog/melhor-iptv-portugal-2026", destination: "/melhor-iptv-portugal", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
