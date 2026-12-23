@@ -1058,7 +1058,7 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Varia muito e não há forma fiável de verificar antes. Trata estas fontes com mais cautela do que tratarias um fornecedor identificável, com histórico e contactos verificáveis." },
       { type: "h3", text: "Uma lista gratuita serve para ver um único evento?" },
       { type: "p", text: "Mesmo para um só evento, um teste oficial é mais fiável, porque é nos grandes eventos que os servidores sobrecarregados falham mais." },
-      { type: "p", text: "Se preferires um serviço pago e transparente, vê os nossos [planos e preços](/planos) ou [fala connosco](/contacto) antes de decidires." },
+      { type: "p", text: "Se preferires um serviço pago e transparente, vê os nossos [planos e preços](/planos) ou [fala connosco](/contacto) antes de decidires. Para comparares uma lista grátis com uma paga, canal a canal, vê a nossa [lista IPTV Portugal](/lista-iptv-portugal)." },
     ],
   },
   {
@@ -1315,7 +1315,7 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Olha para o formato. Um único link comprido, às vezes com o utilizador e a palavra-passe lá dentro, é uma lista M3U. Três campos separados, chamados \"utilizador\", \"palavra-passe\" e \"servidor\" ou \"host\", são Xtream Codes. Na dúvida, [fala com o nosso suporte](/contacto)." },
       { type: "h2", text: "Qual devo usar?" },
       { type: "p", text: "Se a tua app aceita os dois, usa o Xtream Codes: tens o EPG e o VOD organizados sem esforço. Funciona bem no IPTV Smarters Pro ou no [TiviMate](/blog/tivimate-analise-completa). Guarda a lista M3U para apps mais simples, para testar um canal depressa, ou como reserva se o Xtream falhar." },
-      { type: "p", text: "Todos os nossos planos incluem os dois formatos, M3U e Xtream Codes, para poderes escolher conforme o aparelho. Vê os [planos](/planos)." },
+      { type: "p", text: "Todos os nossos planos incluem os dois formatos, M3U e Xtream Codes, para poderes escolher conforme o aparelho. Vê os [planos](/planos) e os [canais portugueses incluídos na lista](/lista-iptv-portugal)." },
       { type: "p", text: "Nas Samsung e LG com [IBO Player ou Smart IPTV](/blog/ibo-player-vs-smart-iptv), o processo é outro: a app mostra o endereço MAC da TV, e a lista M3U ou os dados Xtream são carregados no site oficial da app, e não na televisão." },
       { type: "h2", text: "Como é que o servidor cria cada formato?" },
       { type: "p", text: "Do lado do fornecedor, a lista M3U é gerada a partir da base de dados dos canais e servida através de um link. Um link de painel, do tipo \"get.php?username=...\", é gerado de novo sempre que a app o lê." },
