@@ -19,12 +19,16 @@ const URL = `${siteConfig.url}${PATH}`;
 const TITLE = "Lista IPTV Portugal 2027: Canais PT, M3U e Teste Grátis";
 const DESCRIPTION =
   "Lista IPTV Portugal com +60 canais portugueses e +80 de desporto, em M3U ou Xtream, atualizada por nós. Grátis vs. paga, apps e teste de 3 horas.";
-// Imagem do hero: provisória (a da homepage) até haver imagem própria da lista.
-const HERO_IMAGE = "iptv-portugal-smart-tv";
-const HERO_ALT = "Lista IPTV Portugal aberta numa Smart TV com os canais portugueses organizados por grupo";
+const HERO_IMAGE = "lista-iptv-portugal";
+const HERO_ALT = "Lista IPTV Portugal aberta numa Smart TV e no telemóvel, com os canais organizados por grupo: desporto, filmes, séries, notícias e infantis";
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH }),
+  ...pageMetadata({
+    title: TITLE,
+    description: DESCRIPTION,
+    path: PATH,
+    image: { url: `/images/${HERO_IMAGE}-1200.webp`, width: 1200, height: 1050, alt: HERO_ALT, type: "image/webp" },
+  }),
   title: { absolute: TITLE },
 };
 
