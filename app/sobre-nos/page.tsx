@@ -52,7 +52,7 @@ export default function SobreNosPage() {
     mainEntity: {
       "@type": "Organization",
       name: siteConfig.brand,
-      alternateName: siteConfig.brandAlt,
+      alternateName: siteConfig.brandAltNames,
       url: siteConfig.url,
       logo: `${siteConfig.url}/images/logo-icon.png`,
       sameAs: siteConfig.social.map((s) => s.url),

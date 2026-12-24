@@ -3,6 +3,8 @@ export const siteConfig = {
   /** Nome da marca (schema, og:site_name). O name acima fica nos títulos por causa da palavra-chave. */
   brand: "IPTV PT",
   brandAlt: "IPTV Portugal",
+  /** Nomes alternativos no schema; "IPTV PT Portugal" = nome do Perfil da Empresa no Google. */
+  brandAltNames: ["IPTV Portugal", "IPTV PT Portugal"],
   /** Perfis oficiais da marca: schema Organization.sameAs, rodapé e llms.txt. */
   social: [
     { label: "Facebook", url: "https://www.facebook.com/iptvpt" },

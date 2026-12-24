@@ -8,7 +8,7 @@ export function StructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.brand,
-    alternateName: siteConfig.brandAlt,
+    alternateName: siteConfig.brandAltNames,
     url: siteConfig.url,
   };
 
@@ -17,7 +17,7 @@ export function StructuredData() {
     "@type": "Organization",
     name: siteConfig.brand,
     url: siteConfig.url,
-    alternateName: siteConfig.brandAlt,
+    alternateName: siteConfig.brandAltNames,
     sameAs: siteConfig.social.map((s) => s.url),
     logo: `${siteConfig.url}/images/logo-icon.png`,
     email: contactInfo.email,
