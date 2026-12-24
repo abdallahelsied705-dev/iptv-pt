@@ -6,9 +6,14 @@ export const contactInfo = {
   whatsappLink: "https://wa.me/212707711512",
   telegram: "https://t.me/iptvpt",
   email: "suporte@iptv-pt.pt",
-  city: "Lisboa",
+  street: "Rua de Silva Porto, 80",
+  postalCode: "4250-439",
+  city: "Porto",
   country: "PT",
-  address: "Lisboa, Portugal",
+  address: "Rua de Silva Porto, 80, 4250-439 Porto, Portugal",
+  /** Perfil da empresa no Google (mesmo endereço). */
+  mapsUrl: "https://www.google.com/maps?cid=1706227937258991490",
+  reviewUrl: "https://g.page/r/CYJvK9pEva0XEBM/review",
 } as const;
 
 /** Link do WhatsApp com o nome do site no início, para saber de que site vem cada pedido. */

@@ -21,7 +21,14 @@ export function StructuredData() {
     sameAs: siteConfig.social.map((s) => s.url),
     logo: `${siteConfig.url}/images/logo-icon.png`,
     email: contactInfo.email,
-    address: { "@type": "PostalAddress", addressLocality: contactInfo.city, addressCountry: contactInfo.country },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: contactInfo.street,
+      postalCode: contactInfo.postalCode,
+      addressLocality: contactInfo.city,
+      addressCountry: contactInfo.country,
+    },
+    hasMap: contactInfo.mapsUrl,
   };
 
   // Atualizar quando o conteúdo da homepage mudar de verdade.

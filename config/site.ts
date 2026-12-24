@@ -13,6 +13,7 @@ export const siteConfig = {
     { label: "Medium", url: "https://medium.com/@iptv-pt" },
     { label: "Quora", url: "https://pt.quora.com/profile/IPTV-PT" },
     { label: "Linktree", url: "https://linktr.ee/iptv.pt" },
+    { label: "Google Maps", url: "https://www.google.com/maps?cid=1706227937258991490" },
   ],
   domain: "iptv-pt.pt",
   url: "https://iptv-pt.pt",

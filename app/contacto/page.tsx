@@ -62,7 +62,8 @@ export default function ContactoPage() {
           <p className="eyebrow">ESTAMOS AQUI PARA AJUDAR</p>
           <h1 className="page-title">Fala com uma pessoa real, não com um robô.</h1>
           <p className="lead" style={{ marginTop: 12, maxWidth: 640 }}>
-            Escolhe o canal que preferires. Respondemos em português, 24 horas por dia, todos os dias. Estamos em {contactInfo.address}.
+            Escolhe o canal que preferires. Respondemos em português, 24 horas por dia, todos os dias. Estamos em{" "}
+            <a href={contactInfo.mapsUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", fontWeight: 600 }}>{contactInfo.address}</a>.
           </p>
         </section>
 
@@ -81,6 +82,10 @@ export default function ContactoPage() {
               </Reveal>
             ))}
           </div>
+          <p className="section-sub" style={{ marginTop: 28 }}>
+            Já és cliente? A tua opinião ajuda outras pessoas a escolher:{" "}
+            <a href={contactInfo.reviewUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", fontWeight: 600 }}>deixa uma avaliação no Google</a>.
+          </p>
         </section>
 
         <section className="section shell center">

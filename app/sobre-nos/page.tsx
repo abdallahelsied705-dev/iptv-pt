@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { Reveal } from "@/components/reveal";
 import { Icon } from "@/components/icon";
 import { siteConfig } from "@/config/site";
+import { contactInfo } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Sobre Nós: Quem Somos",
@@ -55,6 +56,13 @@ export default function SobreNosPage() {
       url: siteConfig.url,
       logo: `${siteConfig.url}/images/logo-icon.png`,
       sameAs: siteConfig.social.map((s) => s.url),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: contactInfo.street,
+        postalCode: contactInfo.postalCode,
+        addressLocality: contactInfo.city,
+        addressCountry: contactInfo.country,
+      },
     },
   };
 
