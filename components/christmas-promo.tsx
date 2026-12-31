@@ -182,7 +182,7 @@ export function ChristmasPromo() {
             Oferta de Natal: <b>12 meses + 3 grátis</b>
             <span className="xmas-hide-sm"> · 6 meses + 1 grátis</span>
           </span>
-          <span className="xmas-count xmas-hide-md">⏳ {left}</span>
+          {PROMO.endsLabel && <span className="xmas-count xmas-hide-md">⏳ {left}</span>}
           <Link href="/#planos" className="xmas-banner-btn">Ver</Link>
           <button
             type="button"
@@ -203,7 +203,7 @@ export function ChristmasPromo() {
           <span aria-hidden="true" className="xmas-mini-icon">🎁</span>
           <span className="xmas-mini-text">
             <b>Oferta de Natal</b>
-            <span>12 meses + 3 grátis<span className="xmas-hide-sm"> · só até {PROMO.endsLabel}</span></span>
+            <span>12 meses + 3 grátis{PROMO.endsLabel && <span className="xmas-hide-sm"> · só até {PROMO.endsLabel}</span>}</span>
           </span>
           <button type="button" className="xmas-mini-btn" onClick={() => { setMini(false); setPopup(true); }}>
             Ver oferta
@@ -219,7 +219,7 @@ export function ChristmasPromo() {
             <ChristmasOffer variant="popup" onPick={closePopup} />
           </div>
           <button type="button" className="xmas-no" onClick={closePopup} style={{ position: "absolute", bottom: 14, left: 0, right: 0, color: "#e5e7eb" }}>
-            Não, obrigado · Faltam {left}
+            Não, obrigado{PROMO.endsLabel ? ` · Faltam ${left}` : ""}
           </button>
         </div>
       )}

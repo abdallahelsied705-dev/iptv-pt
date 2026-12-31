@@ -101,7 +101,7 @@ export function ChristmasOffer({ variant = "section", onPick }: { variant?: "sec
 
       <div className="xo-ribbon-row">
         <Holly />
-        <span className="xo-ribbon">Só até {PROMO.endsLabel}!</span>
+        <span className="xo-ribbon">{PROMO.endsLabel ? `Só até ${PROMO.endsLabel}!` : "Por tempo limitado!"}</span>
         <Holly flip />
       </div>
       <p className="xo-premium"><span>★</span> Entretenimento premium <span>★</span></p>
